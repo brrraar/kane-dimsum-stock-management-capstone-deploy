@@ -18,61 +18,31 @@ const menuGroups = [
   {
     title: "BERANDA",
     items: [
-      {
-        label: "Dashboard",
-        icon: FiGrid,
-      },
+      { label: "Dashboard", icon: FiGrid },
     ],
   },
   {
     title: "MASTER DATA",
     items: [
-      {
-        label: "Master Data Bahan Baku",
-        icon: FiBox,
-      },
+      { label: "Master Data Bahan Baku", icon: FiBox },
     ],
   },
   {
     title: "TRANSAKSI",
     items: [
-      {
-        label: "Persediaan Bahan Baku",
-        icon: FiPackage,
-      },
-      {
-        label: "Stok Masuk",
-        icon: FiArrowDownCircle,
-      },
-      {
-        label: "Stok Keluar",
-        icon: FiArrowUpCircle,
-      },
-      {
-        label: "Stok Opname",
-        icon: FiClipboard,
-      },
+      { label: "Persediaan Bahan Baku", icon: FiPackage },
+      { label: "Stok Masuk", icon: FiArrowDownCircle },
+      { label: "Stok Keluar", icon: FiArrowUpCircle },
+      { label: "Stok Opname", icon: FiClipboard },
     ],
   },
   {
     title: "INFORMASI",
     items: [
-      {
-        label: "Riwayat Stok",
-        icon: FiClock,
-      },
-      {
-        label: "Laporan Stok",
-        icon: FiFileText,
-      },
-      {
-        label: "Chatbot AI",
-        icon: FiMessageCircle,
-      },
-      {
-        label: "Prediksi Penjualan",
-        icon: FiTrendingUp,
-      },
+      { label: "Riwayat Stok", icon: FiClock },
+      { label: "Laporan Stok", icon: FiFileText },
+      { label: "Chatbot AI", icon: FiMessageCircle },
+      { label: "Prediksi Penjualan", icon: FiTrendingUp },
     ],
   },
 ];
@@ -113,18 +83,13 @@ function Sidebar({
           border-r border-app-border
           bg-app-card shadow-xl
           transition-all duration-300 ease-in-out
-
           w-[260px]
 
           md:sticky md:top-0 md:z-30
           md:h-screen md:translate-x-0
           md:shadow-none
 
-          ${
-            isCollapsed
-              ? "md:w-[68px]"
-              : "md:w-[260px]"
-          }
+          ${isCollapsed ? "md:w-[68px]" : "md:w-[260px]"}
 
           ${
             isMobileOpen
@@ -142,49 +107,49 @@ function Sidebar({
             items-center justify-center
             bg-primary text-white
             transition-all duration-300
-            ${isCollapsed ? "md:px-1" : "px-4"}
+            ${isCollapsed ? "px-1" : "px-4"}
           `}
         >
-          {/* LOGO */}
+          {/* LOGO HANYA SAAT SIDEBAR TERBUKA */}
+          {!isCollapsed && (
+            <div className="text-center">
+              <h1 className="font-serif text-3xl font-bold leading-none tracking-tight">
+                KanE
+              </h1>
+
+              <span className="text-[11px] tracking-[2px]">
+                DIMSUM
+              </span>
+            </div>
+          )}
+
+          {/* TOGGLE DESKTOP */}
           <button
             type="button"
             onClick={onToggleCollapse}
             title={
               isCollapsed
-                ? "Perlebar sidebar"
+                ? "Buka sidebar"
                 : "Persempit sidebar"
             }
             aria-label={
               isCollapsed
-                ? "Perlebar sidebar"
+                ? "Buka sidebar"
                 : "Persempit sidebar"
             }
             className="
-              flex h-full w-full
-              items-center justify-center
-              rounded-lg
+              absolute inset-0
+              flex items-center justify-center
+              text-white
               transition-all duration-200
               hover:bg-white/10
               active:scale-95
+              max-md:hidden
             "
           >
-            {isCollapsed ? (
-              <div className="text-center">
-                <h1 className="font-serif text-3xl font-bold leading-none tracking-tight">
-                  K
-                </h1>
-              </div>
-            ) : (
-              <div className="text-center">
-                <h1 className="font-serif text-3xl font-bold leading-none tracking-tight">
-                  KanE
-                </h1>
-
-                <span className="text-[11px] tracking-[2px]">
-                  DIMSUM
-                </span>
-              </div>
-            )}
+            <span className="text-2xl font-medium leading-none">
+              {isCollapsed ? "+" : "−"}
+            </span>
           </button>
 
           {/* TOMBOL TUTUP MOBILE */}
@@ -213,8 +178,7 @@ function Sidebar({
         <nav
           className={`
             flex-1 overflow-y-auto overflow-x-hidden
-            py-6
-            transition-all duration-300
+            py-6 transition-all duration-300
             ${isCollapsed ? "px-2 md:px-1.5" : "px-4"}
           `}
         >
@@ -230,13 +194,11 @@ function Sidebar({
                 </h2>
               )}
 
-              {/* DAFTAR MENU */}
+              {/* ITEM MENU */}
               <div className="space-y-1.5">
                 {group.items.map((item) => {
                   const Icon = item.icon;
-
-                  const isActive =
-                    activePage === item.label;
+                  const isActive = activePage === item.label;
 
                   return (
                     <button
@@ -251,15 +213,10 @@ function Sidebar({
                         handleNavigate(item.label)
                       }
                       className={`
-                        group relative
-                        flex w-full
-                        items-center
-                        rounded-xl
-                        py-3
-                        text-sm
-                        transition-all duration-200
-                        ease-out
-                        active:scale-[0.98]
+                        group relative flex w-full
+                        items-center rounded-xl py-3
+                        text-sm transition-all duration-200
+                        ease-out active:scale-[0.98]
 
                         ${
                           isCollapsed
@@ -277,10 +234,8 @@ function Sidebar({
                       {/* ICON */}
                       <Icon
                         className={`
-                          h-[20px] w-[20px]
-                          shrink-0
-                          transition-transform
-                          duration-200
+                          h-[20px] w-[20px] shrink-0
+                          transition-transform duration-200
                           ease-out
 
                           ${
@@ -292,19 +247,11 @@ function Sidebar({
                       />
 
                       {/* LABEL */}
-                      <span
-                        className={`
-                          leading-snug
-                          transition-all duration-200
-                          ${
-                            isCollapsed
-                              ? "hidden"
-                              : "block"
-                          }
-                        `}
-                      >
-                        {item.label}
-                      </span>
+                      {!isCollapsed && (
+                        <span className="leading-snug">
+                          {item.label}
+                        </span>
+                      )}
                     </button>
                   );
                 })}
@@ -318,8 +265,7 @@ function Sidebar({
         ================================== */}
         <div
           className={`
-            shrink-0
-            border-t border-app-border
+            shrink-0 border-t border-app-border
             transition-all duration-300
             ${isCollapsed ? "p-2 md:px-1.5" : "p-4"}
           `}
@@ -334,15 +280,11 @@ function Sidebar({
                 : undefined
             }
             className={`
-              group flex w-full
-              items-center
-              rounded-xl
-              py-3
-              text-sm font-semibold
-              text-primary
+              group flex w-full items-center
+              rounded-xl py-3
+              text-sm font-semibold text-primary
               transition-all duration-200
-              ease-out
-              hover:bg-primary-light
+              ease-out hover:bg-primary-light
               active:scale-[0.98]
               disabled:cursor-not-allowed
               disabled:opacity-60
@@ -360,22 +302,19 @@ function Sidebar({
               <FiLogOut
                 className="
                   h-5 w-5 shrink-0
-                  transition-transform
-                  duration-200
+                  transition-transform duration-200
                   group-hover:scale-110
                 "
               />
             )}
 
-            <span
-              className={
-                isCollapsed ? "hidden" : "block"
-              }
-            >
-              {logoutLoading
-                ? "Memproses..."
-                : "Keluar"}
-            </span>
+            {!isCollapsed && (
+              <span>
+                {logoutLoading
+                  ? "Memproses..."
+                  : "Keluar"}
+              </span>
+            )}
           </button>
 
           {/* FOOTER */}
