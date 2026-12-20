@@ -1,4 +1,3 @@
-
 import { useCallback, useEffect, useState } from "react";
 
 import api from "../services/api";
@@ -20,19 +19,30 @@ import LaporanStok from "../pages/informasi/laporan-stok/LaporanStok";
 import ChatbotAI from "../pages/informasi/chatbot/ChatbotAI";
 import PrediksiPenjualan from "../pages/informasi/prediksi-penjualan/PrediksiPenjualan";
 
-function DashboardLayout({ user, onLogout, logoutLoading = false }) {
+function DashboardLayout({
+  user,
+  onLogout,
+  logoutLoading = false,
+}) {
   const [activePage, setActivePage] = useState("Dashboard");
+
   const [isDeletedPage, setIsDeletedPage] = useState(false);
 
-  // Sidebar terbuka secara default
-  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  // State sidebar mobile
+  const [isMobileOpen, setIsMobileOpen] = useState(false);
+
+  // State sidebar desktop
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
 
   const [showLogoutModal, setShowLogoutModal] = useState(false);
+
   const [notifications, setNotifications] = useState([]);
 
+  // Ambil notifikasi dari backend
   const loadNotifications = useCallback(async () => {
     try {
       const response = await api.get("/notifications");
+
       setNotifications(response.data.data || []);
     } catch (error) {
       console.error(
@@ -42,6 +52,7 @@ function DashboardLayout({ user, onLogout, logoutLoading = false }) {
     }
   }, []);
 
+  // Memuat dan memperbarui notifikasi
   useEffect(() => {
     if (!user) {
       setNotifications([]);
@@ -62,10 +73,14 @@ function DashboardLayout({ user, onLogout, logoutLoading = false }) {
       }
     };
 
-    document.addEventListener("visibilitychange", handleVisibilityChange);
+    document.addEventListener(
+      "visibilitychange",
+      handleVisibilityChange,
+    );
 
     return () => {
       clearInterval(interval);
+
       document.removeEventListener(
         "visibilitychange",
         handleVisibilityChange,
@@ -73,6 +88,7 @@ function DashboardLayout({ user, onLogout, logoutLoading = false }) {
     };
   }, [user, loadNotifications]);
 
+  // Tandai satu notifikasi sudah dibaca
   const handleMarkAsRead = async (notificationId) => {
     try {
       await api.patch(
@@ -94,6 +110,7 @@ function DashboardLayout({ user, onLogout, logoutLoading = false }) {
     }
   };
 
+  // Tandai semua notifikasi sudah dibaca
   const handleMarkAllAsRead = async () => {
     try {
       await api.post("/notifications/read-all");
@@ -112,6 +129,22 @@ function DashboardLayout({ user, onLogout, logoutLoading = false }) {
     }
   };
 
+  // Toggle sidebar desktop
+  const handleSidebarToggle = () => {
+    setIsSidebarCollapsed((prev) => !prev);
+  };
+
+  // Buka sidebar mobile
+  const handleMobileMenuClick = () => {
+    setIsMobileOpen(true);
+  };
+
+  // Tutup sidebar mobile
+  const handleMobileClose = () => {
+    setIsMobileOpen(false);
+  };
+
+  // Navigasi halaman
   const handleNavigate = (page) => {
     if (page === "Logout") {
       setShowLogoutModal(true);
@@ -120,13 +153,10 @@ function DashboardLayout({ user, onLogout, logoutLoading = false }) {
 
     setActivePage(page);
     setIsDeletedPage(false);
-
-    // Tutup sidebar setelah memilih menu di mobile
-    if (window.innerWidth < 768) {
-      setIsSidebarOpen(false);
-    }
+    setIsMobileOpen(false);
   };
 
+  // Navigasi dari notifikasi
   const handleNotificationClick = (notification) => {
     if (!notification) return;
 
@@ -143,13 +173,18 @@ function DashboardLayout({ user, onLogout, logoutLoading = false }) {
     }
   };
 
+  // Render halaman
   const renderPage = () => {
     switch (activePage) {
       case "Dashboard":
         return <Dashboard />;
 
       case "Master Data Bahan Baku":
-        return <MasterData onDeletedPageChange={setIsDeletedPage} />;
+        return (
+          <MasterData
+            onDeletedPageChange={setIsDeletedPage}
+          />
+        );
 
       case "Persediaan Bahan Baku":
         return <Persediaan />;
@@ -181,6 +216,7 @@ function DashboardLayout({ user, onLogout, logoutLoading = false }) {
             <h1 className="text-xl font-bold text-heading">
               {activePage}
             </h1>
+
             <p className="mt-2 text-sm text-default">
               Halaman ini akan kita bangun pada tahap berikutnya.
             </p>
@@ -189,37 +225,41 @@ function DashboardLayout({ user, onLogout, logoutLoading = false }) {
     }
   };
 
+  // Konfirmasi logout
   const handleConfirmLogout = () => {
     setShowLogoutModal(false);
     onLogout?.();
   };
 
+  // Tutup modal logout
   const handleCloseLogoutModal = () => {
     if (logoutLoading) return;
+
     setShowLogoutModal(false);
   };
 
   return (
-    <div className="flex min-h-screen bg-app-bg font-sans">
+    <div className="flex min-h-screen w-full bg-app-bg font-sans">
 
       {/* SIDEBAR */}
       <Sidebar
         activePage={activePage}
         onNavigate={handleNavigate}
-        isOpen={isSidebarOpen}
-        onClose={() => setIsSidebarOpen(false)}
+        isMobileOpen={isMobileOpen}
+        onClose={handleMobileClose}
+        isCollapsed={isSidebarCollapsed}
         logoutLoading={logoutLoading}
       />
 
-      {/* KONTEN UTAMA */}
+      {/* MAIN CONTENT */}
       <div className="flex min-h-screen min-w-0 flex-1 flex-col">
 
+        {/* HEADER */}
         {!isDeletedPage && (
           <Header
             user={user}
-            onMenuClick={() =>
-              setIsSidebarOpen((prev) => !prev)
-            }
+            onMenuClick={handleMobileMenuClick}
+            onSidebarToggle={handleSidebarToggle}
             notifications={notifications}
             onMarkAsRead={handleMarkAsRead}
             onMarkAllAsRead={handleMarkAllAsRead}
@@ -227,12 +267,13 @@ function DashboardLayout({ user, onLogout, logoutLoading = false }) {
           />
         )}
 
+        {/* PAGE CONTENT */}
         <main className="min-w-0 flex-1 overflow-x-hidden bg-app-bg p-4 md:p-6">
           {renderPage()}
         </main>
       </div>
 
-      {/* MODAL LOGOUT */}
+      {/* LOGOUT MODAL */}
       {showLogoutModal && (
         <ActionModal
           isOpen={true}
