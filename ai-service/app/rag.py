@@ -1,7 +1,6 @@
 import glob
 import chromadb
 import pandas as pd
-from sentence_transformers import SentenceTransformer
 from .paths import VECTOR_STORE_DIR, BUSINESS_DOCS_DIR, DATASET_DIR, PROCESSED_DIR
 
 embedder = None
@@ -12,6 +11,8 @@ def get_embedder():
     global embedder
 
     if embedder is None:
+        from sentence_transformers import SentenceTransformer
+
         print("Memuat model embedding multilingual-e5-small...")
         embedder = SentenceTransformer("intfloat/multilingual-e5-small")
 
