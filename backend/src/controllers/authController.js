@@ -5,7 +5,7 @@ import authModel from "../models/authModel.js";
 const cookieOptions = {
   httpOnly: true,
   secure: process.env.COOKIE_SECURE === "true",
-  sameSite: "strict",
+  sameSite: "none",
   path: "/",
   maxAge: 24 * 60 * 60 * 1000,
 };
@@ -13,7 +13,7 @@ const cookieOptions = {
 const clearCookieOptions = {
   httpOnly: true,
   secure: process.env.COOKIE_SECURE === "true",
-  sameSite: "strict",
+  sameSite: "none",
   path: "/",
 };
 

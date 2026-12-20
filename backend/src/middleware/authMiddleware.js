@@ -32,7 +32,7 @@ const authMiddleware = (req, res, next) => {
     res.clearCookie("kane_admin_token", {
       httpOnly: true,
       secure: process.env.COOKIE_SECURE === "true",
-      sameSite: "strict",
+      sameSite: "none",
       path: "/",
     });
 
