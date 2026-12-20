@@ -82,19 +82,15 @@ function Sidebar({
           border-r border-app-border
           bg-app-card shadow-xl
           transition-all duration-300 ease-in-out
-
           w-[280px]
-
           md:sticky md:top-0 md:z-30
           md:h-screen md:translate-x-0
-          md:shadow-none md:overflow-visible
-
+          md:overflow-visible md:shadow-none
           ${
             isCollapsed
               ? "md:w-[76px]"
               : "md:w-[260px]"
           }
-
           ${
             isMobileOpen
               ? "translate-x-0"
@@ -103,25 +99,12 @@ function Sidebar({
         `}
       >
         {/* SIDEBAR HEADER */}
-        <div
-          className={`
-            relative flex h-[84px] shrink-0
-            items-center justify-center
-            bg-primary text-white
-            transition-all duration-300
-          `}
-        >
+        <div className="relative flex h-[84px] shrink-0 items-center justify-center bg-primary text-white">
           <div className="text-center">
             <h1
-              className={`
-                font-serif font-bold leading-none tracking-tight
-                transition-all duration-300
-                ${
-                  isCollapsed
-                    ? "text-2xl"
-                    : "text-3xl"
-                }
-              `}
+              className={`font-serif font-bold leading-none tracking-tight ${
+                isCollapsed ? "text-2xl" : "text-3xl"
+              }`}
             >
               {isCollapsed ? "K" : "KanE"}
             </h1>
@@ -142,44 +125,54 @@ function Sidebar({
           >
             <FiX size={22} />
           </button>
-
-          {/* DESKTOP COLLAPSE TOGGLE */}
-          <button
-            type="button"
-            onClick={onToggleCollapse}
-            aria-label={
-              isCollapsed
-                ? "Buka sidebar"
-                : "Kecilkan sidebar"
-            }
-            aria-expanded={!isCollapsed}
-            title={
-              isCollapsed
-                ? "Buka sidebar"
-                : "Kecilkan sidebar"
-            }
-            className="
-              absolute -right-[17px] top-1/2 z-50
-              hidden h-[62px] w-[35px]
-              -translate-y-1/2
-              items-center justify-center
-              rounded-r-xl
-              border border-l-0 border-white/20
-              bg-primary text-white
-              shadow-md
-              transition-all duration-200
-              hover:w-[40px] hover:brightness-110
-              active:scale-95
-              md:flex
-            "
-          >
-            {isCollapsed ? (
-              <FiChevronRight size={21} />
-            ) : (
-              <FiChevronLeft size={21} />
-            )}
-          </button>
         </div>
+
+        {/* DESKTOP TOGGLE HANDLE */}
+        <button
+          type="button"
+          onClick={onToggleCollapse}
+          aria-label={
+            isCollapsed ? "Buka sidebar" : "Tutup sidebar"
+          }
+          aria-expanded={!isCollapsed}
+          title={
+            isCollapsed ? "Buka sidebar" : "Tutup sidebar"
+          }
+          className={`
+            absolute
+            right-0 top-1/2
+            z-[60]
+            hidden md:flex
+            h-[64px] w-[28px]
+            translate-x-1/2 -translate-y-1/2
+            items-center justify-center
+            border-0
+            bg-[#760000]
+            text-white
+            shadow-[2px_2px_7px_rgba(0,0,0,0.25)]
+            transition-all duration-300
+            hover:bg-[#620000]
+            active:scale-95
+
+            ${
+              isCollapsed
+                ? "[clip-path:polygon(0_0,100%_50%,0_100%)]"
+                : "[clip-path:polygon(100%_0,0_50%,100%_100%)]"
+            }
+          `}
+        >
+          {isCollapsed ? (
+            <FiChevronRight
+              size={16}
+              className="absolute right-[3px]"
+            />
+          ) : (
+            <FiChevronLeft
+              size={16}
+              className="absolute left-[3px]"
+            />
+          )}
+        </button>
 
         {/* NAVIGATION */}
         <nav
@@ -198,7 +191,6 @@ function Sidebar({
               key={group.title}
               className={isCollapsed ? "mb-4" : ""}
             >
-              {/* GROUP TITLE */}
               {!isCollapsed && (
                 <h2 className="mb-3 px-2 text-[11px] font-bold tracking-[1.2px] text-gray-400">
                   {group.title}
@@ -206,9 +198,9 @@ function Sidebar({
               )}
 
               <div
-                className={`${
+                className={
                   isCollapsed ? "space-y-2" : "space-y-1.5"
-                }`}
+                }
               >
                 {group.items.map((item) => {
                   const Icon = item.icon;
@@ -224,9 +216,8 @@ function Sidebar({
                       className={`
                         group relative flex w-full
                         items-center rounded-xl
-                        text-sm
-                        transition-all duration-200
-                        ease-out active:scale-[0.98]
+                        text-sm transition-all duration-200
+                        active:scale-[0.98]
 
                         ${
                           isCollapsed
@@ -241,7 +232,6 @@ function Sidebar({
                         }
                       `}
                     >
-                      {/* MENU ICON */}
                       <Icon
                         className={`
                           h-[19px] w-[19px] shrink-0
@@ -254,16 +244,10 @@ function Sidebar({
                         `}
                       />
 
-                      {/* MENU LABEL */}
                       {!isCollapsed && (
                         <span className="leading-snug">
                           {item.label}
                         </span>
-                      )}
-
-                      {/* ACTIVE INDICATOR */}
-                      {isActive && isCollapsed && (
-                        <span className="absolute -left-2 h-6 w-1 rounded-r-full bg-primary" />
                       )}
                     </button>
                   );
@@ -278,14 +262,9 @@ function Sidebar({
           className={`
             shrink-0 border-t border-app-border
             transition-all duration-300
-            ${
-              isCollapsed
-                ? "p-2"
-                : "p-4"
-            }
+            ${isCollapsed ? "p-2" : "p-4"}
           `}
         >
-          {/* LOGOUT BUTTON */}
           <button
             type="button"
             onClick={() => handleNavigate("Logout")}
@@ -295,13 +274,11 @@ function Sidebar({
             className={`
               group flex w-full items-center
               rounded-xl text-sm font-semibold
-              text-primary
-              transition-all duration-200
+              text-primary transition-all duration-200
               hover:bg-primary-light
               active:scale-[0.98]
               disabled:cursor-not-allowed
               disabled:opacity-60
-
               ${
                 isCollapsed
                   ? "h-12 justify-center px-0"
@@ -322,7 +299,6 @@ function Sidebar({
             )}
           </button>
 
-          {/* FOOTER TEXT */}
           {!isCollapsed && (
             <p className="mt-3 text-center text-[10px] text-default">
               Kane Dimsum Management System
