@@ -24,10 +24,7 @@ function DashboardLayout({ user, onLogout, logoutLoading = false }) {
   const [activePage, setActivePage] = useState("Dashboard");
   const [isDeletedPage, setIsDeletedPage] = useState(false);
 
-  // MOBILE SIDEBAR
   const [isMobileOpen, setIsMobileOpen] = useState(false);
-
-  // DESKTOP SIDEBAR
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
 
   const [showLogoutModal, setShowLogoutModal] = useState(false);
@@ -37,7 +34,6 @@ function DashboardLayout({ user, onLogout, logoutLoading = false }) {
   const loadNotifications = useCallback(async () => {
     try {
       const response = await api.get("/notifications");
-
       setNotifications(response.data.data || []);
     } catch (error) {
       console.error(
@@ -47,7 +43,6 @@ function DashboardLayout({ user, onLogout, logoutLoading = false }) {
     }
   }, []);
 
-  // NOTIFICATION EFFECT
   useEffect(() => {
     if (!user) {
       setNotifications([]);
@@ -68,14 +63,10 @@ function DashboardLayout({ user, onLogout, logoutLoading = false }) {
       }
     };
 
-    document.addEventListener(
-      "visibilitychange",
-      handleVisibilityChange,
-    );
+    document.addEventListener("visibilitychange", handleVisibilityChange);
 
     return () => {
       clearInterval(interval);
-
       document.removeEventListener(
         "visibilitychange",
         handleVisibilityChange,
@@ -136,7 +127,7 @@ function DashboardLayout({ user, onLogout, logoutLoading = false }) {
     setIsMobileOpen(false);
   };
 
-  // NOTIFICATION NAVIGATION
+  // NOTIFICATION CLICK
   const handleNotificationClick = (notification) => {
     if (!notification) return;
 
@@ -153,18 +144,14 @@ function DashboardLayout({ user, onLogout, logoutLoading = false }) {
     }
   };
 
-  // PAGE RENDER
+  // RENDER PAGE
   const renderPage = () => {
     switch (activePage) {
       case "Dashboard":
         return <Dashboard />;
 
       case "Master Data Bahan Baku":
-        return (
-          <MasterData
-            onDeletedPageChange={setIsDeletedPage}
-          />
-        );
+        return <MasterData onDeletedPageChange={setIsDeletedPage} />;
 
       case "Persediaan Bahan Baku":
         return <Persediaan />;
@@ -213,7 +200,6 @@ function DashboardLayout({ user, onLogout, logoutLoading = false }) {
 
   const handleCloseLogoutModal = () => {
     if (logoutLoading) return;
-
     setShowLogoutModal(false);
   };
 
@@ -228,7 +214,7 @@ function DashboardLayout({ user, onLogout, logoutLoading = false }) {
         onClose={() => setIsMobileOpen(false)}
         logoutLoading={logoutLoading}
         isCollapsed={isSidebarCollapsed}
-        onToggleCollapse={() =>
+        onToggleSidebar={() =>
           setIsSidebarCollapsed((prev) => !prev)
         }
       />
