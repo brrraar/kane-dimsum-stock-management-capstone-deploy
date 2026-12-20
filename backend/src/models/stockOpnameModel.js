@@ -49,7 +49,7 @@ const StockOpname = {
       LEFT JOIN stock_opname_details sod ON sod.opname_id = so.id
       LEFT JOIN materials m ON m.id = sod.material_id
       WHERE ${conditions.join(" AND ")}
-      GROUP BY so.id
+      GROUP BY so.id, u.name
       ORDER BY so.created_at DESC, so.id DESC`,
       params,
     );
