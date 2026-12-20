@@ -46,4 +46,4 @@ try {
   process.exitCode = 1;
 } finally {
   await db.end();
-}
+} 
