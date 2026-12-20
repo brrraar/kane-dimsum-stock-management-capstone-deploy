@@ -1,9 +1,13 @@
-
 # Kane Dimsum Stock Management System
 
 **Digitalisasi Pencatatan dan Pemantauan Stok Bahan Baku untuk Memastikan Ketersediaan Bahan Produksi Dimsum Mentai pada Kane Dimsum**
 
 Capstone Project ASAH 2026 · Tim Kane Dimsum
+
+### Repository
+
+- **Repository Deployment:** [kane-dimsum-stock-management-capstone-deploy](https://github.com/brrraar/kane-dimsum-stock-management-capstone-deploy)
+- **Repository Pengembangan:** [kane-dimsum-stock-management-capstone](https://github.com/brrraar/kane-dimsum-stock-management-capstone.git)
 
 ---
 
