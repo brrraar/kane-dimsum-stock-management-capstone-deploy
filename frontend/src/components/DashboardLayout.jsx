@@ -23,17 +23,16 @@ import PrediksiPenjualan from "../pages/informasi/prediksi-penjualan/PrediksiPen
 function DashboardLayout({ user, onLogout, logoutLoading = false }) {
   const [activePage, setActivePage] = useState("Dashboard");
   const [isDeletedPage, setIsDeletedPage] = useState(false);
-  const [isMobileOpen, setIsMobileOpen] = useState(false);
-  const [isCollapsed, setIsCollapsed] = useState(false);
-  const [showLogoutModal, setShowLogoutModal] = useState(false);
 
+  // Sidebar terbuka secara default
+  const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+
+  const [showLogoutModal, setShowLogoutModal] = useState(false);
   const [notifications, setNotifications] = useState([]);
 
-  // LOAD NOTIFICATIONS
   const loadNotifications = useCallback(async () => {
     try {
       const response = await api.get("/notifications");
-
       setNotifications(response.data.data || []);
     } catch (error) {
       console.error(
@@ -74,7 +73,6 @@ function DashboardLayout({ user, onLogout, logoutLoading = false }) {
     };
   }, [user, loadNotifications]);
 
-  // MARK NOTIFICATION AS READ
   const handleMarkAsRead = async (notificationId) => {
     try {
       await api.patch(
@@ -83,7 +81,9 @@ function DashboardLayout({ user, onLogout, logoutLoading = false }) {
 
       setNotifications((prev) =>
         prev.map((item) =>
-          item.id === notificationId ? { ...item, read: true } : item,
+          item.id === notificationId
+            ? { ...item, read: true }
+            : item,
         ),
       );
     } catch (error) {
@@ -94,7 +94,6 @@ function DashboardLayout({ user, onLogout, logoutLoading = false }) {
     }
   };
 
-  // MARK ALL NOTIFICATIONS AS READ
   const handleMarkAllAsRead = async () => {
     try {
       await api.post("/notifications/read-all");
@@ -113,7 +112,6 @@ function DashboardLayout({ user, onLogout, logoutLoading = false }) {
     }
   };
 
-  // NAVIGATION
   const handleNavigate = (page) => {
     if (page === "Logout") {
       setShowLogoutModal(true);
@@ -122,10 +120,13 @@ function DashboardLayout({ user, onLogout, logoutLoading = false }) {
 
     setActivePage(page);
     setIsDeletedPage(false);
-    setIsMobileOpen(false);
+
+    // Tutup sidebar setelah memilih menu di mobile
+    if (window.innerWidth < 768) {
+      setIsSidebarOpen(false);
+    }
   };
 
-  // NOTIFICATION CLICK
   const handleNotificationClick = (notification) => {
     if (!notification) return;
 
@@ -142,7 +143,6 @@ function DashboardLayout({ user, onLogout, logoutLoading = false }) {
     }
   };
 
-  // RENDER PAGE
   const renderPage = () => {
     switch (activePage) {
       case "Dashboard":
@@ -181,7 +181,6 @@ function DashboardLayout({ user, onLogout, logoutLoading = false }) {
             <h1 className="text-xl font-bold text-heading">
               {activePage}
             </h1>
-
             <p className="mt-2 text-sm text-default">
               Halaman ini akan kita bangun pada tahap berikutnya.
             </p>
@@ -190,7 +189,6 @@ function DashboardLayout({ user, onLogout, logoutLoading = false }) {
     }
   };
 
-  // LOGOUT
   const handleConfirmLogout = () => {
     setShowLogoutModal(false);
     onLogout?.();
@@ -198,7 +196,6 @@ function DashboardLayout({ user, onLogout, logoutLoading = false }) {
 
   const handleCloseLogoutModal = () => {
     if (logoutLoading) return;
-
     setShowLogoutModal(false);
   };
 
@@ -209,23 +206,20 @@ function DashboardLayout({ user, onLogout, logoutLoading = false }) {
       <Sidebar
         activePage={activePage}
         onNavigate={handleNavigate}
-        isMobileOpen={isMobileOpen}
-        onClose={() => setIsMobileOpen(false)}
+        isOpen={isSidebarOpen}
+        onClose={() => setIsSidebarOpen(false)}
         logoutLoading={logoutLoading}
-        isCollapsed={isCollapsed}
-        onToggleCollapse={() => {
-          setIsCollapsed((prev) => !prev);
-        }}
       />
 
-      {/* MAIN CONTENT */}
+      {/* KONTEN UTAMA */}
       <div className="flex min-h-screen min-w-0 flex-1 flex-col">
 
-        {/* HEADER */}
         {!isDeletedPage && (
           <Header
             user={user}
-            onMenuClick={() => setIsMobileOpen(true)}
+            onMenuClick={() =>
+              setIsSidebarOpen((prev) => !prev)
+            }
             notifications={notifications}
             onMarkAsRead={handleMarkAsRead}
             onMarkAllAsRead={handleMarkAllAsRead}
@@ -233,13 +227,12 @@ function DashboardLayout({ user, onLogout, logoutLoading = false }) {
           />
         )}
 
-        {/* PAGE CONTENT */}
         <main className="min-w-0 flex-1 overflow-x-hidden bg-app-bg p-4 md:p-6">
           {renderPage()}
         </main>
       </div>
 
-      {/* LOGOUT MODAL */}
+      {/* MODAL LOGOUT */}
       {showLogoutModal && (
         <ActionModal
           isOpen={true}
