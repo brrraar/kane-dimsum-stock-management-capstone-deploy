@@ -4,8 +4,18 @@ import pandas as pd
 from sentence_transformers import SentenceTransformer
 from .paths import VECTOR_STORE_DIR, BUSINESS_DOCS_DIR, DATASET_DIR, PROCESSED_DIR
 
-embedder = SentenceTransformer("intfloat/multilingual-e5-small")
+embedder = None
 db = chromadb.PersistentClient(path=str(VECTOR_STORE_DIR))
+
+
+def get_embedder():
+    global embedder
+
+    if embedder is None:
+        print("Memuat model embedding multilingual-e5-small...")
+        embedder = SentenceTransformer("intfloat/multilingual-e5-small")
+
+    return embedder
 
 
 def potong(teks, ukuran, overlap):
@@ -31,7 +41,7 @@ def bangun(ukuran):
     for path in sorted(glob.glob(str(BUSINESS_DOCS_DIR / "*.md"))):
         with open(path, encoding="utf-8") as f:
             chunks += potong(f.read(), ukuran, ukuran // 10)
-    vektor = embedder.encode([f"passage: {c}" for c in chunks], normalize_embeddings=True)
+    vektor = get_embedder().encode([f"passage: {c}" for c in chunks], normalize_embeddings=True)
     koleksi.add(
         ids=[str(i) for i in range(len(chunks))],
         documents=chunks,
@@ -41,7 +51,7 @@ def bangun(ukuran):
 
 
 def cari(pertanyaan, ukuran=500, k=3):
-    vektor = embedder.encode([f"query: {pertanyaan}"], normalize_embeddings=True)
+    vektor = get_embedder().encode([f"query: {pertanyaan}"], normalize_embeddings=True)
     r = db.get_collection(f"kane_{ukuran}").query(
         query_embeddings=vektor.tolist(),
         n_results=k,
