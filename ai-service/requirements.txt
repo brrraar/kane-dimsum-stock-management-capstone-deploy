@@ -2,8 +2,6 @@ pandas
 numpy
 scikit-learn
 joblib
-prophet==1.6.0
-statsmodels==0.15.0
 sentence-transformers
 chromadb==1.5.9
 google-genai==3.9.0
