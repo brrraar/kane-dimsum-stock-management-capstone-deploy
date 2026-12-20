@@ -1,9 +1,14 @@
+
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "routes": [
     {
       "src": "/api/(.*)",
       "dest": "https://kane-dimsum-stock-management-capstone.onrender.com/api/$1"
+    },
+    {
+      "src": "/uploads/(.*)",
+      "dest": "https://kane-dimsum-stock-management-capstone.onrender.com/uploads/$1"
     }
   ]
 }
