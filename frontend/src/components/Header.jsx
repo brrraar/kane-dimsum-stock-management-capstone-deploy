@@ -1,3 +1,4 @@
+
 import { useEffect, useRef, useState } from "react";
 import {
   FiBell,
@@ -37,6 +38,7 @@ const notificationStyles = {
   },
 };
 
+// Memeriksa status baca notifikasi
 const isNotificationRead = (notification) => {
   const value = notification.read;
 
@@ -50,7 +52,6 @@ const isNotificationRead = (notification) => {
 
 function Header({
   onMenuClick,
-  onSidebarToggle,
   user,
   notifications = [],
   onNotificationClick,
@@ -73,6 +74,7 @@ function Header({
   const hasPendingReadNotification =
     unreadCount === 0 && notificationList.length > 0;
 
+  // Klik di luar dropdown dan tombol Escape
   useEffect(() => {
     function handleClickOutside(event) {
       if (
@@ -93,11 +95,19 @@ function Header({
     document.addEventListener("keydown", handleEscape);
 
     return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-      document.removeEventListener("keydown", handleEscape);
+      document.removeEventListener(
+        "mousedown",
+        handleClickOutside,
+      );
+
+      document.removeEventListener(
+        "keydown",
+        handleEscape,
+      );
     };
   }, []);
 
+  // Klik notifikasi
   const handleNotificationClick = (notification) => {
     if (!isNotificationRead(notification)) {
       onMarkAsRead?.(notification.id);
@@ -107,6 +117,7 @@ function Header({
     onNotificationClick?.(notification);
   };
 
+  // Tandai semua sudah dibaca
   const handleMarkAllAsRead = () => {
     onMarkAllAsRead?.();
   };
@@ -117,30 +128,20 @@ function Header({
       {/* LEFT SECTION */}
       <div className="flex items-center gap-3">
 
-        {/* DESKTOP SIDEBAR TOGGLE */}
-        <button
-          type="button"
-          onClick={onSidebarToggle}
-          aria-label="Buka atau tutup sidebar"
-          title="Buka atau tutup sidebar"
-          className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl text-default transition-all duration-200 hover:bg-primary-light hover:text-primary active:scale-95 md:flex"
-        >
-          <FiMenu size={23} />
-        </button>
-
-        {/* MOBILE SIDEBAR TOGGLE */}
+        {/* MOBILE MENU */}
         <button
           type="button"
           onClick={onMenuClick}
           aria-label="Buka menu"
-          title="Buka menu"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-default transition-all duration-200 hover:bg-primary-light hover:text-primary active:scale-95 md:hidden"
+          className="flex h-10 w-10 items-center justify-center rounded-xl text-default transition-transform duration-200 hover:bg-primary-light hover:text-primary hover:scale-105 active:scale-95 md:hidden"
         >
           <FiMenu size={23} />
         </button>
 
         {/* NOTIFICATION */}
         <div className="relative" ref={dropdownRef}>
+
+          {/* NOTIFICATION BUTTON */}
           <button
             type="button"
             aria-label={
@@ -152,10 +153,11 @@ function Header({
             }
             aria-expanded={isOpen}
             onClick={() => setIsOpen((prev) => !prev)}
-            className="group relative flex h-10 w-10 shrink-0 items-center justify-center text-default"
+            className="group relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-default transition hover:bg-primary-light"
           >
+            {/* BELL ICON */}
             <FiBell
-              className={`h-5 w-5 transition-all duration-200 ease-out group-hover:scale-125 group-active:scale-95 ${
+              className={`h-5 w-5 transition-all duration-200 ease-out group-hover:scale-110 group-active:scale-95 ${
                 isOpen ? "scale-110 text-primary" : ""
               }`}
             />
@@ -194,6 +196,7 @@ function Header({
               }
             `}
           >
+
             {/* DROPDOWN HEADER */}
             <div className="flex items-center justify-between gap-3 border-b border-slate-200 bg-slate-100/80 px-4 py-4">
               <div>
@@ -210,6 +213,7 @@ function Header({
                 </p>
               </div>
 
+              {/* MARK ALL AS READ */}
               {unreadCount > 0 && (
                 <button
                   type="button"
@@ -234,8 +238,7 @@ function Header({
                   </h4>
 
                   <p className="mt-1 max-w-[230px] text-xs leading-relaxed text-slate-500">
-                    Notifikasi stok dan kedaluwarsa bahan baku akan muncul di
-                    sini.
+                    Notifikasi stok dan kedaluwarsa bahan baku akan muncul di sini.
                   </p>
                 </div>
               ) : (
@@ -260,12 +263,14 @@ function Header({
                           : "bg-slate-50 hover:bg-slate-100"
                       }`}
                     >
+                      {/* NOTIFICATION ICON */}
                       <div
                         className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${style.background} ${style.color}`}
                       >
                         <Icon size={19} />
                       </div>
 
+                      {/* NOTIFICATION CONTENT */}
                       <div className="min-w-0 flex-1">
                         <div className="flex items-start justify-between gap-2">
                           <p className="text-xs font-bold text-slate-800">
