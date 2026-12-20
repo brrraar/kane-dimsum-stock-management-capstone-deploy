@@ -26,11 +26,14 @@ function DashboardLayout({ user, onLogout, logoutLoading = false }) {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [showLogoutModal, setShowLogoutModal] = useState(false);
+
   const [notifications, setNotifications] = useState([]);
 
+  // LOAD NOTIFICATIONS
   const loadNotifications = useCallback(async () => {
     try {
       const response = await api.get("/notifications");
+
       setNotifications(response.data.data || []);
     } catch (error) {
       console.error(
@@ -71,6 +74,7 @@ function DashboardLayout({ user, onLogout, logoutLoading = false }) {
     };
   }, [user, loadNotifications]);
 
+  // MARK NOTIFICATION AS READ
   const handleMarkAsRead = async (notificationId) => {
     try {
       await api.patch(
@@ -90,12 +94,16 @@ function DashboardLayout({ user, onLogout, logoutLoading = false }) {
     }
   };
 
+  // MARK ALL NOTIFICATIONS AS READ
   const handleMarkAllAsRead = async () => {
     try {
       await api.post("/notifications/read-all");
 
       setNotifications((prev) =>
-        prev.map((item) => ({ ...item, read: true })),
+        prev.map((item) => ({
+          ...item,
+          read: true,
+        })),
       );
     } catch (error) {
       console.error(
@@ -105,6 +113,7 @@ function DashboardLayout({ user, onLogout, logoutLoading = false }) {
     }
   };
 
+  // NAVIGATION
   const handleNavigate = (page) => {
     if (page === "Logout") {
       setShowLogoutModal(true);
@@ -116,6 +125,7 @@ function DashboardLayout({ user, onLogout, logoutLoading = false }) {
     setIsMobileOpen(false);
   };
 
+  // NOTIFICATION CLICK
   const handleNotificationClick = (notification) => {
     if (!notification) return;
 
@@ -126,37 +136,52 @@ function DashboardLayout({ user, onLogout, logoutLoading = false }) {
       case "EXPIRED":
         handleNavigate("Persediaan Bahan Baku");
         break;
+
       default:
         break;
     }
   };
 
+  // RENDER PAGE
   const renderPage = () => {
     switch (activePage) {
       case "Dashboard":
         return <Dashboard />;
+
       case "Master Data Bahan Baku":
         return <MasterData onDeletedPageChange={setIsDeletedPage} />;
+
       case "Persediaan Bahan Baku":
         return <Persediaan />;
+
       case "Stok Masuk":
         return <StokMasuk />;
+
       case "Stok Keluar":
         return <StokKeluar />;
+
       case "Stok Opname":
         return <StokOpname />;
+
       case "Riwayat Stok":
         return <RiwayatStok />;
+
       case "Laporan Stok":
         return <LaporanStok />;
+
       case "Chatbot AI":
         return <ChatbotAI />;
+
       case "Prediksi Penjualan":
         return <PrediksiPenjualan />;
+
       default:
         return (
           <div className="rounded-xl border border-app-border bg-app-card p-8 shadow-sm">
-            <h1 className="text-xl font-bold text-heading">{activePage}</h1>
+            <h1 className="text-xl font-bold text-heading">
+              {activePage}
+            </h1>
+
             <p className="mt-2 text-sm text-default">
               Halaman ini akan kita bangun pada tahap berikutnya.
             </p>
@@ -165,6 +190,7 @@ function DashboardLayout({ user, onLogout, logoutLoading = false }) {
     }
   };
 
+  // LOGOUT
   const handleConfirmLogout = () => {
     setShowLogoutModal(false);
     onLogout?.();
@@ -172,11 +198,14 @@ function DashboardLayout({ user, onLogout, logoutLoading = false }) {
 
   const handleCloseLogoutModal = () => {
     if (logoutLoading) return;
+
     setShowLogoutModal(false);
   };
 
   return (
     <div className="flex min-h-screen bg-app-bg font-sans">
+
+      {/* SIDEBAR */}
       <Sidebar
         activePage={activePage}
         onNavigate={handleNavigate}
@@ -184,10 +213,15 @@ function DashboardLayout({ user, onLogout, logoutLoading = false }) {
         onClose={() => setIsMobileOpen(false)}
         logoutLoading={logoutLoading}
         isCollapsed={isCollapsed}
-        onToggleCollapse={() => setIsCollapsed((prev) => !prev)}
+        onToggleCollapse={() => {
+          setIsCollapsed((prev) => !prev);
+        }}
       />
 
+      {/* MAIN CONTENT */}
       <div className="flex min-h-screen min-w-0 flex-1 flex-col">
+
+        {/* HEADER */}
         {!isDeletedPage && (
           <Header
             user={user}
@@ -199,11 +233,13 @@ function DashboardLayout({ user, onLogout, logoutLoading = false }) {
           />
         )}
 
+        {/* PAGE CONTENT */}
         <main className="min-w-0 flex-1 overflow-x-hidden bg-app-bg p-4 md:p-6">
           {renderPage()}
         </main>
       </div>
 
+      {/* LOGOUT MODAL */}
       {showLogoutModal && (
         <ActionModal
           isOpen={true}
