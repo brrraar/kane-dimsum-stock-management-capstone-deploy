@@ -602,30 +602,6 @@ Hasil vector database disimpan pada:
 data/vector_store/chroma/
 ```
 
-### 8.9. Download dan Load Model Forecasting SARIMA
-
-Model forecasting telah diekspor dalam format PKL dan disimpan di Google Drive. Model dapat diunduh dan dimuat menggunakan:
-
-```python
-import gdown
-import joblib
-
-FILE = "GenAI_forecast_model_SARIMA.pkl"
-
-gdown.download(
-    id="1XrVTnVoNjRQAuqKzlKTuDkxXu6d6fKRn",
-    output=FILE,
-    quiet=False
-)
-
-model = joblib.load(FILE)
-
-print("Model SARIMA berhasil di-load!")
-print(model.forecast(14).round())
-```
-
-Pastikan file berhasil diunduh sebelum menjalankan proses load model.
-
 ### 8.10. Menjalankan Layanan FastAPI
 
 ```bash
