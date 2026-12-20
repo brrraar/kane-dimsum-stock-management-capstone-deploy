@@ -1,58 +1,240 @@
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
-import Sidebar from "../components/Sidebar";
-import Header from "../components/Header";
+import api from "../services/api";
 
-function DashboardLayout({
-  children,
-  user,
-  notifications = [],
-  onLogout,
-  logoutLoading = false,
-  onMarkAsRead,
-  onMarkAllAsRead,
-}) {
+import Sidebar from "./Sidebar";
+import Header from "./Header";
+import ActionModal from "./modals/ActionsModal";
+
+import Dashboard from "../pages/dashboard/Dashboard";
+import MasterData from "../pages/master-data/MasterData";
+
+import Persediaan from "../pages/transaksi/persediaan/Persediaan";
+import StokMasuk from "../pages/transaksi/stok-masuk/StokMasuk";
+import StokKeluar from "../pages/transaksi/stok-keluar/StokKeluar";
+import StokOpname from "../pages/transaksi/stok-opname/StokOpname";
+
+import RiwayatStok from "../pages/informasi/riwayat-stok/RiwayatStok";
+import LaporanStok from "../pages/informasi/laporan-stok/LaporanStok";
+import ChatbotAI from "../pages/informasi/chatbot/ChatbotAI";
+import PrediksiPenjualan from "../pages/informasi/prediksi-penjualan/PrediksiPenjualan";
+
+function DashboardLayout({ user, onLogout, logoutLoading = false }) {
+  const [activePage, setActivePage] = useState("Dashboard");
+  const [isDeletedPage, setIsDeletedPage] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
-  const [isCollapsed, setIsCollapsed] = useState(false);
+  const [showLogoutModal, setShowLogoutModal] = useState(false);
+
+  const [notifications, setNotifications] = useState([]);
+
+
+const loadNotifications = useCallback(async () => {
+  try {
+    const response = await api.get("/notifications");
+
+    setNotifications(response.data.data || []);
+  } catch (error) {
+    console.error(
+      "Gagal mengambil notifikasi:",
+      error.response?.data || error.message,
+    );
+  }
+}, []);
+
+useEffect(() => {
+  if (!user) {
+    setNotifications([]);
+    return;
+  }
+
+  // Ambil notifikasi ketika dashboard dibuka
+  loadNotifications();
+
+  // Perbarui setiap 10 detik
+  const interval = setInterval(() => {
+    if (document.visibilityState === "visible") {
+      loadNotifications();
+    }
+  }, 10000);
+
+  // Perbarui ketika pengguna kembali ke tab aplikasi
+  const handleVisibilityChange = () => {
+    if (document.visibilityState === "visible") {
+      loadNotifications();
+    }
+  };
+
+  document.addEventListener("visibilitychange", handleVisibilityChange);
+
+  return () => {
+    clearInterval(interval);
+
+    document.removeEventListener("visibilitychange", handleVisibilityChange);
+  };
+}, [user, loadNotifications]);
+
+
+  const handleMarkAsRead = async (notificationId) => {
+    try {
+      await api.patch(
+        `/notifications/${encodeURIComponent(notificationId)}/read`,
+      );
+
+      setNotifications((prev) =>
+        prev.map((item) =>
+          item.id === notificationId ? { ...item, read: true } : item,
+        ),
+      );
+    } catch (error) {
+      console.error(
+        "Gagal menandai notifikasi:",
+        error.response?.data || error.message,
+      );
+    }
+  };
+
+  const handleMarkAllAsRead = async () => {
+    try {
+      await api.post("/notifications/read-all");
+
+      setNotifications((prev) =>
+        prev.map((item) => ({
+          ...item,
+          read: true,
+        })),
+      );
+    } catch (error) {
+      console.error(
+        "Gagal menandai semua notifikasi:",
+        error.response?.data || error.message,
+      );
+    }
+  };
 
   const handleNavigate = (page) => {
-    if (page === "logout") {
-      onLogout?.();
+    if (page === "Logout") {
+      setShowLogoutModal(true);
       return;
     }
 
-    // Navigasi halaman dapat disesuaikan dengan sistem yang sudah digunakan.
-    console.log("Navigasi ke:", page);
+    setActivePage(page);
+    setIsDeletedPage(false);
+    setIsMobileOpen(false);
+  };
+
+  const handleNotificationClick = (notification) => {
+    if (!notification) return;
+
+    switch (notification.type) {
+      case "LOW_STOCK":
+      case "OUT_OF_STOCK":
+      case "EXPIRING":
+      case "EXPIRED":
+        handleNavigate("Persediaan Bahan Baku");
+        break;
+
+      default:
+        break;
+    }
+  };
+
+  const renderPage = () => {
+    switch (activePage) {
+      case "Dashboard":
+        return <Dashboard />;
+
+      case "Master Data Bahan Baku":
+        return <MasterData onDeletedPageChange={setIsDeletedPage} />;
+
+      case "Persediaan Bahan Baku":
+        return <Persediaan />;
+
+      case "Stok Masuk":
+        return <StokMasuk />;
+
+      case "Stok Keluar":
+        return <StokKeluar />;
+
+      case "Stok Opname":
+        return <StokOpname />;
+
+      case "Riwayat Stok":
+        return <RiwayatStok />;
+
+      case "Laporan Stok":
+        return <LaporanStok />;
+
+      case "Chatbot AI":
+        return <ChatbotAI />;
+
+      case "Prediksi Penjualan":
+        return <PrediksiPenjualan />;
+
+      default:
+        return (
+          <div className="rounded-xl border border-app-border bg-app-card p-8 shadow-sm">
+            <h1 className="text-xl font-bold text-heading">{activePage}</h1>
+
+            <p className="mt-2 text-sm text-default">
+              Halaman ini akan kita bangun pada tahap berikutnya.
+            </p>
+          </div>
+        );
+    }
+  };
+
+
+  const handleConfirmLogout = () => {
+    setShowLogoutModal(false);
+    onLogout?.();
+  };
+
+  const handleCloseLogoutModal = () => {
+    if (logoutLoading) return;
+
+    setShowLogoutModal(false);
   };
 
   return (
     <div className="flex min-h-screen bg-app-bg font-sans">
-
       <Sidebar
-        activePage="dashboard"
+        activePage={activePage}
         onNavigate={handleNavigate}
         isMobileOpen={isMobileOpen}
         onClose={() => setIsMobileOpen(false)}
         logoutLoading={logoutLoading}
-        isCollapsed={isCollapsed}
-        onToggleCollapse={() =>
-          setIsCollapsed((previous) => !previous)
-        }
       />
 
-      <div className="min-w-0 flex-1">
-        <Header
-          user={user}
-          onMenuClick={() => setIsMobileOpen(true)}
-          notifications={notifications}
-          onMarkAsRead={onMarkAsRead}
-          onMarkAllAsRead={onMarkAllAsRead}
-        />
+      <div className="flex min-h-screen min-w-0 flex-1 flex-col">
+        {!isDeletedPage && (
+          <Header
+            user={user}
+            onMenuClick={() => setIsMobileOpen(true)}
+            notifications={notifications}
+            onMarkAsRead={handleMarkAsRead}
+            onMarkAllAsRead={handleMarkAllAsRead}
+            onNotificationClick={handleNotificationClick}
+          />
+        )}
 
-        <main className="p-4 md:p-7">
-          {children}
+        <main className="min-w-0 flex-1 overflow-x-hidden bg-app-bg p-4 md:p-6">
+          {renderPage()}
         </main>
       </div>
+
+      {showLogoutModal && (
+        <ActionModal
+          isOpen={true}
+          type="confirm"
+          title="Konfirmasi Keluar"
+          message="Apakah kamu yakin ingin keluar dari aplikasi Kane Dimsum?"
+          showCancel={true}
+          confirmText="Ya, Keluar"
+          cancelText="Batal"
+          onCancel={handleCloseLogoutModal}
+          onConfirm={handleConfirmLogout}
+        />
+      )}
     </div>
   );
 }
