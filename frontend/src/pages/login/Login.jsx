@@ -5,7 +5,6 @@ import {
   FiLock,
   FiEye,
   FiEyeOff,
-  FiLogIn,
 } from "react-icons/fi";
 
 import BrandLogo from "../../components/BrandLogo";
@@ -182,7 +181,6 @@ function Login({ onLogin }) {
                 disabled={loading}
                 className="mt-2 flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary text-sm font-bold text-white shadow-md shadow-primary/20 transition duration-200 hover:bg-primary-hover hover:shadow-lg active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
               >
-                <FiLogIn className="text-base" />
                 {loading ? "Please wait..." : "Login"}
               </button>
 
