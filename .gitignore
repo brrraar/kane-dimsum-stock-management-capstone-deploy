@@ -8,7 +8,6 @@ __pycache__/
 *.log
 backend/uploads/materials/*
 !backend/uploads/materials/.gitkeep
-kane_dimsum_db.sql
 backend/certs/
 .vercel/
 .env.local
