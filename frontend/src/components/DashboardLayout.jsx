@@ -25,20 +25,15 @@ function DashboardLayout({
   logoutLoading = false,
 }) {
   const [activePage, setActivePage] = useState("Dashboard");
-
   const [isDeletedPage, setIsDeletedPage] = useState(false);
 
-  // State sidebar mobile
   const [isMobileOpen, setIsMobileOpen] = useState(false);
-
-  // State sidebar desktop
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
 
   const [showLogoutModal, setShowLogoutModal] = useState(false);
-
   const [notifications, setNotifications] = useState([]);
 
-  // Ambil notifikasi dari backend
+  // Mengambil notifikasi
   const loadNotifications = useCallback(async () => {
     try {
       const response = await api.get("/notifications");
@@ -52,7 +47,7 @@ function DashboardLayout({
     }
   }, []);
 
-  // Memuat dan memperbarui notifikasi
+  // Memperbarui notifikasi secara berkala
   useEffect(() => {
     if (!user) {
       setNotifications([]);
@@ -87,6 +82,11 @@ function DashboardLayout({
       );
     };
   }, [user, loadNotifications]);
+
+  // Toggle sidebar desktop
+  const handleToggleSidebar = () => {
+    setIsSidebarCollapsed((prev) => !prev);
+  };
 
   // Tandai satu notifikasi sudah dibaca
   const handleMarkAsRead = async (notificationId) => {
@@ -129,21 +129,6 @@ function DashboardLayout({
     }
   };
 
-  // Toggle sidebar desktop
-  const handleSidebarToggle = () => {
-    setIsSidebarCollapsed((prev) => !prev);
-  };
-
-  // Buka sidebar mobile
-  const handleMobileMenuClick = () => {
-    setIsMobileOpen(true);
-  };
-
-  // Tutup sidebar mobile
-  const handleMobileClose = () => {
-    setIsMobileOpen(false);
-  };
-
   // Navigasi halaman
   const handleNavigate = (page) => {
     if (page === "Logout") {
@@ -156,7 +141,7 @@ function DashboardLayout({
     setIsMobileOpen(false);
   };
 
-  // Navigasi dari notifikasi
+  // Navigasi melalui notifikasi
   const handleNotificationClick = (notification) => {
     if (!notification) return;
 
@@ -231,7 +216,6 @@ function DashboardLayout({
     onLogout?.();
   };
 
-  // Tutup modal logout
   const handleCloseLogoutModal = () => {
     if (logoutLoading) return;
 
@@ -246,9 +230,10 @@ function DashboardLayout({
         activePage={activePage}
         onNavigate={handleNavigate}
         isMobileOpen={isMobileOpen}
-        onClose={handleMobileClose}
-        isCollapsed={isSidebarCollapsed}
+        onClose={() => setIsMobileOpen(false)}
         logoutLoading={logoutLoading}
+        isCollapsed={isSidebarCollapsed}
+        onToggleCollapse={handleToggleSidebar}
       />
 
       {/* MAIN CONTENT */}
@@ -258,8 +243,7 @@ function DashboardLayout({
         {!isDeletedPage && (
           <Header
             user={user}
-            onMenuClick={handleMobileMenuClick}
-            onSidebarToggle={handleSidebarToggle}
+            onMenuClick={() => setIsMobileOpen(true)}
             notifications={notifications}
             onMarkAsRead={handleMarkAsRead}
             onMarkAllAsRead={handleMarkAllAsRead}
@@ -267,7 +251,7 @@ function DashboardLayout({
           />
         )}
 
-        {/* PAGE CONTENT */}
+        {/* CONTENT */}
         <main className="min-w-0 flex-1 overflow-x-hidden bg-app-bg p-4 md:p-6">
           {renderPage()}
         </main>
