@@ -1,0 +1,8 @@
+﻿{
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "https://kane-dimsum-stock-management-capstone.onrender.com/api/$1"
+    }
+  ]
+}
