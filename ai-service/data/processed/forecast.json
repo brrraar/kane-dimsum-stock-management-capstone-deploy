@@ -1,0 +1,100 @@
+{
+  "model": "SARIMA",
+  "sarima_order": "(0, 1, 2)(0, 0, 1, 7)",
+  "metrik": {
+    "MAE_harian": 44.28,
+    "RMSE_harian": 62.6,
+    "WAPE_%_harian": 51.5,
+    "MAE_mingguan": 186.0,
+    "RMSE_mingguan": 246.9,
+    "WAPE_%_mingguan": 30.91
+  },
+  "perbandingan": [
+    {
+      "model": "Baseline",
+      "MAE_harian": 43.47,
+      "RMSE_harian": 61.96,
+      "WAPE_%_harian": 50.56,
+      "MAE_mingguan": 188.01,
+      "RMSE_mingguan": 237.29,
+      "WAPE_%_mingguan": 31.24
+    },
+    {
+      "model": "Prophet",
+      "MAE_harian": 46.16,
+      "RMSE_harian": 66.44,
+      "WAPE_%_harian": 53.69,
+      "MAE_mingguan": 214.66,
+      "RMSE_mingguan": 285.64,
+      "WAPE_%_mingguan": 35.67
+    },
+    {
+      "model": "SARIMA",
+      "MAE_harian": 44.28,
+      "RMSE_harian": 62.6,
+      "WAPE_%_harian": 51.5,
+      "MAE_mingguan": 186.0,
+      "RMSE_mingguan": 246.9,
+      "WAPE_%_mingguan": 30.91
+    }
+  ],
+  "data_sampai": "2026-10-31",
+  "prediksi": [
+    {
+      "tanggal": "2026-11-01",
+      "pcs": 188
+    },
+    {
+      "tanggal": "2026-11-02",
+      "pcs": 189
+    },
+    {
+      "tanggal": "2026-11-03",
+      "pcs": 193
+    },
+    {
+      "tanggal": "2026-11-04",
+      "pcs": 188
+    },
+    {
+      "tanggal": "2026-11-05",
+      "pcs": 179
+    },
+    {
+      "tanggal": "2026-11-06",
+      "pcs": 180
+    },
+    {
+      "tanggal": "2026-11-07",
+      "pcs": 182
+    },
+    {
+      "tanggal": "2026-11-08",
+      "pcs": 186
+    },
+    {
+      "tanggal": "2026-11-09",
+      "pcs": 186
+    },
+    {
+      "tanggal": "2026-11-10",
+      "pcs": 186
+    },
+    {
+      "tanggal": "2026-11-11",
+      "pcs": 186
+    },
+    {
+      "tanggal": "2026-11-12",
+      "pcs": 186
+    },
+    {
+      "tanggal": "2026-11-13",
+      "pcs": 186
+    },
+    {
+      "tanggal": "2026-11-14",
+      "pcs": 186
+    }
+  ]
+}

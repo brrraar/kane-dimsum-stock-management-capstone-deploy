@@ -1,0 +1,4 @@
+,MAE_harian,RMSE_harian,WAPE_%_harian,MAE_mingguan,RMSE_mingguan,WAPE_%_mingguan
+Baseline,43.47,61.96,50.56,188.01,237.29,31.24
+Prophet,46.16,66.44,53.69,214.66,285.64,35.67
+SARIMA,44.28,62.6,51.5,186.0,246.9,30.91

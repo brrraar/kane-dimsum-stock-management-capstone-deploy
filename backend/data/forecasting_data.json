@@ -1,0 +1,834 @@
+[
+    {
+        "Tahun":2026,
+        "Bulan":1,
+        "Nama Barang":"4pcs Cheddar Cheese Dimsum Mentai",
+        "Jumlah_Terjual":1.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-01"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":2,
+        "Nama Barang":"4pcs Cheddar Cheese Dimsum Mentai",
+        "Jumlah_Terjual":1.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-02"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":3,
+        "Nama Barang":"4pcs Cheddar Cheese Dimsum Mentai",
+        "Jumlah_Terjual":2.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-03"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":4,
+        "Nama Barang":"4pcs Cheddar Cheese Dimsum Mentai",
+        "Jumlah_Terjual":2.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-04"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":5,
+        "Nama Barang":"4pcs Cheddar Cheese Dimsum Mentai",
+        "Jumlah_Terjual":3.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-05"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":6,
+        "Nama Barang":"4pcs Cheddar Cheese Dimsum Mentai",
+        "Jumlah_Terjual":3.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-06"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":7,
+        "Nama Barang":"4pcs Cheddar Cheese Dimsum Mentai",
+        "Jumlah_Terjual":3.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-07"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":8,
+        "Nama Barang":"4pcs Cheddar Cheese Dimsum Mentai",
+        "Jumlah_Terjual":2.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-08"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":9,
+        "Nama Barang":"4pcs Cheddar Cheese Dimsum Mentai",
+        "Jumlah_Terjual":0.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-09"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":10,
+        "Nama Barang":"4pcs Cheddar Cheese Dimsum Mentai",
+        "Jumlah_Terjual":14.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-10"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":11,
+        "Nama Barang":"4pcs Cheddar Cheese Dimsum Mentai",
+        "Jumlah_Terjual":6.0,
+        "Jenis":"Prediksi",
+        "Periode":"2026-11"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":12,
+        "Nama Barang":"4pcs Cheddar Cheese Dimsum Mentai",
+        "Jumlah_Terjual":7.0,
+        "Jenis":"Prediksi",
+        "Periode":"2026-12"
+    },
+    {
+        "Tahun":2027,
+        "Bulan":1,
+        "Nama Barang":"4pcs Cheddar Cheese Dimsum Mentai",
+        "Jumlah_Terjual":5.0,
+        "Jenis":"Prediksi",
+        "Periode":"2027-01"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":1,
+        "Nama Barang":"8pcs Beef Pepperoni Dimsum Mentai",
+        "Jumlah_Terjual":2.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-01"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":2,
+        "Nama Barang":"8pcs Beef Pepperoni Dimsum Mentai",
+        "Jumlah_Terjual":2.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-02"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":3,
+        "Nama Barang":"8pcs Beef Pepperoni Dimsum Mentai",
+        "Jumlah_Terjual":3.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-03"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":4,
+        "Nama Barang":"8pcs Beef Pepperoni Dimsum Mentai",
+        "Jumlah_Terjual":2.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-04"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":5,
+        "Nama Barang":"8pcs Beef Pepperoni Dimsum Mentai",
+        "Jumlah_Terjual":4.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-05"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":6,
+        "Nama Barang":"8pcs Beef Pepperoni Dimsum Mentai",
+        "Jumlah_Terjual":4.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-06"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":7,
+        "Nama Barang":"8pcs Beef Pepperoni Dimsum Mentai",
+        "Jumlah_Terjual":1.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-07"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":8,
+        "Nama Barang":"8pcs Beef Pepperoni Dimsum Mentai",
+        "Jumlah_Terjual":2.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-08"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":9,
+        "Nama Barang":"8pcs Beef Pepperoni Dimsum Mentai",
+        "Jumlah_Terjual":0.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-09"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":10,
+        "Nama Barang":"8pcs Beef Pepperoni Dimsum Mentai",
+        "Jumlah_Terjual":4.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-10"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":11,
+        "Nama Barang":"8pcs Beef Pepperoni Dimsum Mentai",
+        "Jumlah_Terjual":4.0,
+        "Jenis":"Prediksi",
+        "Periode":"2026-11"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":12,
+        "Nama Barang":"8pcs Beef Pepperoni Dimsum Mentai",
+        "Jumlah_Terjual":4.0,
+        "Jenis":"Prediksi",
+        "Periode":"2026-12"
+    },
+    {
+        "Tahun":2027,
+        "Bulan":1,
+        "Nama Barang":"8pcs Beef Pepperoni Dimsum Mentai",
+        "Jumlah_Terjual":2.0,
+        "Jenis":"Prediksi",
+        "Periode":"2027-01"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":1,
+        "Nama Barang":"Chili Oil",
+        "Jumlah_Terjual":165.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-01"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":2,
+        "Nama Barang":"Chili Oil",
+        "Jumlah_Terjual":131.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-02"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":3,
+        "Nama Barang":"Chili Oil",
+        "Jumlah_Terjual":232.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-03"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":4,
+        "Nama Barang":"Chili Oil",
+        "Jumlah_Terjual":127.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-04"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":5,
+        "Nama Barang":"Chili Oil",
+        "Jumlah_Terjual":130.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-05"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":6,
+        "Nama Barang":"Chili Oil",
+        "Jumlah_Terjual":101.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-06"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":7,
+        "Nama Barang":"Chili Oil",
+        "Jumlah_Terjual":126.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-07"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":8,
+        "Nama Barang":"Chili Oil",
+        "Jumlah_Terjual":83.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-08"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":9,
+        "Nama Barang":"Chili Oil",
+        "Jumlah_Terjual":88.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-09"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":10,
+        "Nama Barang":"Chili Oil",
+        "Jumlah_Terjual":235.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-10"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":11,
+        "Nama Barang":"Chili Oil",
+        "Jumlah_Terjual":181.0,
+        "Jenis":"Prediksi",
+        "Periode":"2026-11"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":12,
+        "Nama Barang":"Chili Oil",
+        "Jumlah_Terjual":189.0,
+        "Jenis":"Prediksi",
+        "Periode":"2026-12"
+    },
+    {
+        "Tahun":2027,
+        "Bulan":1,
+        "Nama Barang":"Chili Oil",
+        "Jumlah_Terjual":165.0,
+        "Jenis":"Prediksi",
+        "Periode":"2027-01"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":1,
+        "Nama Barang":"Dimsum Mentai 20pcs",
+        "Jumlah_Terjual":59.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-01"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":2,
+        "Nama Barang":"Dimsum Mentai 20pcs",
+        "Jumlah_Terjual":43.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-02"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":3,
+        "Nama Barang":"Dimsum Mentai 20pcs",
+        "Jumlah_Terjual":90.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-03"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":4,
+        "Nama Barang":"Dimsum Mentai 20pcs",
+        "Jumlah_Terjual":48.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-04"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":5,
+        "Nama Barang":"Dimsum Mentai 20pcs",
+        "Jumlah_Terjual":38.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-05"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":6,
+        "Nama Barang":"Dimsum Mentai 20pcs",
+        "Jumlah_Terjual":34.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-06"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":7,
+        "Nama Barang":"Dimsum Mentai 20pcs",
+        "Jumlah_Terjual":24.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-07"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":8,
+        "Nama Barang":"Dimsum Mentai 20pcs",
+        "Jumlah_Terjual":27.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-08"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":9,
+        "Nama Barang":"Dimsum Mentai 20pcs",
+        "Jumlah_Terjual":29.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-09"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":10,
+        "Nama Barang":"Dimsum Mentai 20pcs",
+        "Jumlah_Terjual":62.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-10"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":11,
+        "Nama Barang":"Dimsum Mentai 20pcs",
+        "Jumlah_Terjual":122.0,
+        "Jenis":"Prediksi",
+        "Periode":"2026-11"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":12,
+        "Nama Barang":"Dimsum Mentai 20pcs",
+        "Jumlah_Terjual":155.0,
+        "Jenis":"Prediksi",
+        "Periode":"2026-12"
+    },
+    {
+        "Tahun":2027,
+        "Bulan":1,
+        "Nama Barang":"Dimsum Mentai 20pcs",
+        "Jumlah_Terjual":128.0,
+        "Jenis":"Prediksi",
+        "Periode":"2027-01"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":1,
+        "Nama Barang":"Dimsum Mentai 5pcs",
+        "Jumlah_Terjual":16.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-01"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":2,
+        "Nama Barang":"Dimsum Mentai 5pcs",
+        "Jumlah_Terjual":4.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-02"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":3,
+        "Nama Barang":"Dimsum Mentai 5pcs",
+        "Jumlah_Terjual":4.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-03"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":4,
+        "Nama Barang":"Dimsum Mentai 5pcs",
+        "Jumlah_Terjual":2.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-04"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":5,
+        "Nama Barang":"Dimsum Mentai 5pcs",
+        "Jumlah_Terjual":0.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-05"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":6,
+        "Nama Barang":"Dimsum Mentai 5pcs",
+        "Jumlah_Terjual":2.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-06"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":7,
+        "Nama Barang":"Dimsum Mentai 5pcs",
+        "Jumlah_Terjual":2.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-07"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":8,
+        "Nama Barang":"Dimsum Mentai 5pcs",
+        "Jumlah_Terjual":4.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-08"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":9,
+        "Nama Barang":"Dimsum Mentai 5pcs",
+        "Jumlah_Terjual":4.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-09"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":10,
+        "Nama Barang":"Dimsum Mentai 5pcs",
+        "Jumlah_Terjual":0.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-10"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":11,
+        "Nama Barang":"Dimsum Mentai 5pcs",
+        "Jumlah_Terjual":7.0,
+        "Jenis":"Prediksi",
+        "Periode":"2026-11"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":12,
+        "Nama Barang":"Dimsum Mentai 5pcs",
+        "Jumlah_Terjual":4.0,
+        "Jenis":"Prediksi",
+        "Periode":"2026-12"
+    },
+    {
+        "Tahun":2027,
+        "Bulan":1,
+        "Nama Barang":"Dimsum Mentai 5pcs",
+        "Jumlah_Terjual":6.0,
+        "Jenis":"Prediksi",
+        "Periode":"2027-01"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":1,
+        "Nama Barang":"Dimsum Mentai 6pcs",
+        "Jumlah_Terjual":9.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-01"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":2,
+        "Nama Barang":"Dimsum Mentai 6pcs",
+        "Jumlah_Terjual":10.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-02"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":3,
+        "Nama Barang":"Dimsum Mentai 6pcs",
+        "Jumlah_Terjual":6.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-03"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":4,
+        "Nama Barang":"Dimsum Mentai 6pcs",
+        "Jumlah_Terjual":6.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-04"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":5,
+        "Nama Barang":"Dimsum Mentai 6pcs",
+        "Jumlah_Terjual":8.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-05"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":6,
+        "Nama Barang":"Dimsum Mentai 6pcs",
+        "Jumlah_Terjual":4.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-06"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":7,
+        "Nama Barang":"Dimsum Mentai 6pcs",
+        "Jumlah_Terjual":6.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-07"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":8,
+        "Nama Barang":"Dimsum Mentai 6pcs",
+        "Jumlah_Terjual":5.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-08"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":9,
+        "Nama Barang":"Dimsum Mentai 6pcs",
+        "Jumlah_Terjual":8.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-09"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":10,
+        "Nama Barang":"Dimsum Mentai 6pcs",
+        "Jumlah_Terjual":3.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-10"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":11,
+        "Nama Barang":"Dimsum Mentai 6pcs",
+        "Jumlah_Terjual":8.0,
+        "Jenis":"Prediksi",
+        "Periode":"2026-11"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":12,
+        "Nama Barang":"Dimsum Mentai 6pcs",
+        "Jumlah_Terjual":6.0,
+        "Jenis":"Prediksi",
+        "Periode":"2026-12"
+    },
+    {
+        "Tahun":2027,
+        "Bulan":1,
+        "Nama Barang":"Dimsum Mentai 6pcs",
+        "Jumlah_Terjual":6.0,
+        "Jenis":"Prediksi",
+        "Periode":"2027-01"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":1,
+        "Nama Barang":"Dimsum Mentai 8pcs",
+        "Jumlah_Terjual":89.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-01"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":2,
+        "Nama Barang":"Dimsum Mentai 8pcs",
+        "Jumlah_Terjual":58.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-02"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":3,
+        "Nama Barang":"Dimsum Mentai 8pcs",
+        "Jumlah_Terjual":85.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-03"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":4,
+        "Nama Barang":"Dimsum Mentai 8pcs",
+        "Jumlah_Terjual":50.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-04"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":5,
+        "Nama Barang":"Dimsum Mentai 8pcs",
+        "Jumlah_Terjual":83.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-05"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":6,
+        "Nama Barang":"Dimsum Mentai 8pcs",
+        "Jumlah_Terjual":38.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-06"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":7,
+        "Nama Barang":"Dimsum Mentai 8pcs",
+        "Jumlah_Terjual":64.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-07"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":8,
+        "Nama Barang":"Dimsum Mentai 8pcs",
+        "Jumlah_Terjual":33.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-08"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":9,
+        "Nama Barang":"Dimsum Mentai 8pcs",
+        "Jumlah_Terjual":46.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-09"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":10,
+        "Nama Barang":"Dimsum Mentai 8pcs",
+        "Jumlah_Terjual":194.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-10"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":11,
+        "Nama Barang":"Dimsum Mentai 8pcs",
+        "Jumlah_Terjual":151.0,
+        "Jenis":"Prediksi",
+        "Periode":"2026-11"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":12,
+        "Nama Barang":"Dimsum Mentai 8pcs",
+        "Jumlah_Terjual":179.0,
+        "Jenis":"Prediksi",
+        "Periode":"2026-12"
+    },
+    {
+        "Tahun":2027,
+        "Bulan":1,
+        "Nama Barang":"Dimsum Mentai 8pcs",
+        "Jumlah_Terjual":156.0,
+        "Jenis":"Prediksi",
+        "Periode":"2027-01"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":1,
+        "Nama Barang":"Dimsum Original 4pcs + Saus Pedas Manis",
+        "Jumlah_Terjual":3.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-01"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":2,
+        "Nama Barang":"Dimsum Original 4pcs + Saus Pedas Manis",
+        "Jumlah_Terjual":5.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-02"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":3,
+        "Nama Barang":"Dimsum Original 4pcs + Saus Pedas Manis",
+        "Jumlah_Terjual":4.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-03"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":4,
+        "Nama Barang":"Dimsum Original 4pcs + Saus Pedas Manis",
+        "Jumlah_Terjual":3.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-04"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":5,
+        "Nama Barang":"Dimsum Original 4pcs + Saus Pedas Manis",
+        "Jumlah_Terjual":2.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-05"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":6,
+        "Nama Barang":"Dimsum Original 4pcs + Saus Pedas Manis",
+        "Jumlah_Terjual":5.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-06"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":7,
+        "Nama Barang":"Dimsum Original 4pcs + Saus Pedas Manis",
+        "Jumlah_Terjual":4.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-07"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":8,
+        "Nama Barang":"Dimsum Original 4pcs + Saus Pedas Manis",
+        "Jumlah_Terjual":6.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-08"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":9,
+        "Nama Barang":"Dimsum Original 4pcs + Saus Pedas Manis",
+        "Jumlah_Terjual":5.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-09"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":10,
+        "Nama Barang":"Dimsum Original 4pcs + Saus Pedas Manis",
+        "Jumlah_Terjual":11.0,
+        "Jenis":"Aktual",
+        "Periode":"2026-10"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":11,
+        "Nama Barang":"Dimsum Original 4pcs + Saus Pedas Manis",
+        "Jumlah_Terjual":6.0,
+        "Jenis":"Prediksi",
+        "Periode":"2026-11"
+    },
+    {
+        "Tahun":2026,
+        "Bulan":12,
+        "Nama Barang":"Dimsum Original 4pcs + Saus Pedas Manis",
+        "Jumlah_Terjual":7.0,
+        "Jenis":"Prediksi",
+        "Periode":"2026-12"
+    },
+    {
+        "Tahun":2027,
+        "Bulan":1,
+        "Nama Barang":"Dimsum Original 4pcs + Saus Pedas Manis",
+        "Jumlah_Terjual":6.0,
+        "Jenis":"Prediksi",
+        "Periode":"2027-01"
+    }
+]

@@ -1,0 +1,17 @@
+pertanyaan,kunci
+metode apa yang dipakai sistem saat stok keluar,FEFO
+kapan bahan baku berstatus segera kedaluwarsa,7 hari
+menu apa untuk mencatat penerimaan bahan dari pemasok,Stok Masuk
+menu apa untuk mencatat pemakaian bahan produksi dapur,Stok Keluar
+kapan stok opname wajib dilakukan,seminggu sekali
+apa yang harus dilakukan jika ada bahan baku berstatus menipis,restock
+apa yang terjadi jika batch sudah melewati tanggal kedaluwarsa,Kedaluwarsa
+di menu mana admin mencocokkan stok sistem dan stok fisik,Stok Opname
+apa fungsi menu prediksi penjualan untuk bahan baku,14 hari
+di mana riwayat transaksi masuk dan keluar bisa dipantau,Riwayat Stok
+berapa harga dimsum mentai isi delapan,Dimsum mentai 8 pcs
+ada paket hampers lebaran,eid hampers
+harga saus cabai tambahan,Chili oil
+apakah ada dimsum ayam keju,Dimsum
+apa fungsi kode batch yang dibuat saat stok masuk,BATCH
+bagaimana cara mengekspor laporan persediaan,Laporan Stok

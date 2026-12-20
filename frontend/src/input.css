@@ -1,0 +1,132 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap");
+
+@import "tailwindcss";
+
+@theme inline {
+  --color-primary: var(--app-primary);
+  --color-primary-hover: var(--app-primary-hover);
+  --color-primary-light: var(--app-primary-light);
+
+  --color-default: var(--app-default);
+  --color-heading: var(--app-heading);
+  --color-app-bg: var(--app-background);
+  --color-app-card: var(--app-card);
+  --color-app-border: var(--app-border);
+
+  --font-sans: "Poppins", sans-serif;
+}
+
+:root {
+  /* Brand */
+  --app-primary: #A00000;
+  --app-primary-hover: #800000;
+  --app-primary-light: #FEE2E2;
+
+  /* Typography */
+  --app-default: #555555;
+  --app-heading: #171717;
+
+  /* Surface */
+  --app-background: #F3F3F3;
+  --app-card: #FFFFFF;
+  --app-border: #E5E7EB;
+
+  /* Status */
+  --status-available: #16A34A;
+  --status-available-bg: #DCFCE7;
+
+  --status-empty: #A00000;
+  --status-empty-bg: #FEE2E2;
+
+  --status-low: #CA8A04;
+  --status-low-bg: #FEF9C3;
+
+  /* Radius */
+  --app-radius: 12px;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--app-background);
+  color: var(--app-default);
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #D1D5DB;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+/* Reusable components */
+.app-card {
+  background: var(--app-card);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+}
+
+.app-primary-button {
+  background-color: var(--app-primary);
+  color: #FFFFFF;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.app-primary-button:hover {
+  background-color: var(--app-primary-hover);
+}
+
+.app-default-button {
+  background-color: #555555;
+  color: #FFFFFF;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.app-default-button:hover {
+  background-color: #333333;
+}
+
+.app-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.app-table thead th {
+  background-color: var(--app-primary);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.app-table thead th:first-child {
+  border-top-left-radius: 10px;
+}
+
+.app-table thead th:last-child {
+  border-top-right-radius: 10px;
+}
+

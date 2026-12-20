@@ -1,0 +1,4 @@
+model,f1_macro
+MultinomialNB,0.6953
+LogisticRegression,0.7742
+LinearSVM,0.7876
