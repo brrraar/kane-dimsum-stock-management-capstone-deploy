@@ -1,9 +1,7 @@
-
 import { useEffect, useRef, useState } from "react";
 import {
   FiBell,
   FiUser,
-  FiMenu,
   FiAlertCircle,
   FiClock,
   FiPackage,
@@ -38,7 +36,6 @@ const notificationStyles = {
   },
 };
 
-// Memeriksa status baca notifikasi
 const isNotificationRead = (notification) => {
   const value = notification.read;
 
@@ -51,7 +48,6 @@ const isNotificationRead = (notification) => {
 };
 
 function Header({
-  onMenuClick,
   user,
   notifications = [],
   onNotificationClick,
@@ -74,7 +70,6 @@ function Header({
   const hasPendingReadNotification =
     unreadCount === 0 && notificationList.length > 0;
 
-  // Klik di luar dropdown dan tombol Escape
   useEffect(() => {
     function handleClickOutside(event) {
       if (
@@ -95,19 +90,11 @@ function Header({
     document.addEventListener("keydown", handleEscape);
 
     return () => {
-      document.removeEventListener(
-        "mousedown",
-        handleClickOutside,
-      );
-
-      document.removeEventListener(
-        "keydown",
-        handleEscape,
-      );
+      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
     };
   }, []);
 
-  // Klik notifikasi
   const handleNotificationClick = (notification) => {
     if (!isNotificationRead(notification)) {
       onMarkAsRead?.(notification.id);
@@ -117,7 +104,6 @@ function Header({
     onNotificationClick?.(notification);
   };
 
-  // Tandai semua sudah dibaca
   const handleMarkAllAsRead = () => {
     onMarkAllAsRead?.();
   };
@@ -125,193 +111,173 @@ function Header({
   return (
     <header className="sticky top-0 z-40 flex h-[72px] shrink-0 items-center justify-between border-b border-app-border bg-app-card px-4 shadow-sm md:h-[84px] md:px-8">
 
-      {/* LEFT SECTION */}
-      <div className="flex items-center gap-3">
-
-        {/* MOBILE MENU */}
+      {/* NOTIFIKASI */}
+      <div className="relative" ref={dropdownRef}>
         <button
           type="button"
-          onClick={onMenuClick}
-          aria-label="Buka menu"
-          className="flex h-10 w-10 items-center justify-center rounded-xl text-default transition-transform duration-200 hover:bg-primary-light hover:text-primary hover:scale-105 active:scale-95 md:hidden"
+          aria-label={
+            unreadCount > 0
+              ? `Notifikasi, ${unreadCount} belum dibaca`
+              : hasPendingReadNotification
+                ? "Masih ada notifikasi yang belum diselesaikan"
+                : "Tidak ada notifikasi aktif"
+          }
+          aria-expanded={isOpen}
+          onClick={() => setIsOpen((prev) => !prev)}
+          className="group relative flex h-10 w-10 shrink-0 items-center justify-center text-default"
         >
-          <FiMenu size={23} />
+          <FiBell
+            className={`h-5 w-5 transition-all duration-200 ease-out group-hover:scale-125 group-active:scale-95 ${
+              isOpen ? "scale-110 text-primary" : ""
+            }`}
+          />
+
+          {unreadCount > 0 ? (
+            <span
+              key={`unread-${unreadCount}`}
+              className="absolute -right-0.5 top-0 z-20 flex h-5 min-w-5 origin-center items-center justify-center rounded-full border-2 border-app-card bg-red-500 px-1 text-[10px] font-extrabold leading-none text-white shadow-md transition-transform duration-200 ease-out group-hover:scale-125 group-active:scale-95"
+            >
+              {unreadCount > 99 ? "99+" : unreadCount}
+            </span>
+          ) : hasPendingReadNotification ? (
+            <span
+              className="absolute right-0 top-0 z-20 h-3.5 w-3.5 origin-center rounded-full border-2 border-app-card bg-yellow-400 shadow-md transition-transform duration-200 ease-out group-hover:scale-125 group-active:scale-95"
+              aria-label="Masih ada notifikasi aktif"
+            />
+          ) : null}
         </button>
 
-        {/* NOTIFICATION */}
-        <div className="relative" ref={dropdownRef}>
-
-          {/* NOTIFICATION BUTTON */}
-          <button
-            type="button"
-            aria-label={
-              unreadCount > 0
-                ? `Notifikasi, ${unreadCount} belum dibaca`
-                : hasPendingReadNotification
-                  ? "Masih ada notifikasi yang belum diselesaikan"
-                  : "Tidak ada notifikasi aktif"
+        {/* DROPDOWN NOTIFIKASI */}
+        <div
+          className={`
+            fixed left-4 right-4 top-[80px] z-[60]
+            w-auto max-w-[390px] overflow-hidden
+            rounded-2xl border border-slate-200
+            bg-slate-50 shadow-xl origin-top-left
+            transition-all duration-200 ease-out
+            sm:absolute sm:left-0 sm:right-auto sm:top-14
+            sm:w-[390px]
+            sm:max-w-[min(390px,calc(100vw-280px))]
+            ${
+              isOpen
+                ? "visible translate-y-0 scale-100 opacity-100"
+                : "invisible -translate-y-2 scale-[0.97] opacity-0 pointer-events-none"
             }
-            aria-expanded={isOpen}
-            onClick={() => setIsOpen((prev) => !prev)}
-            className="group relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-default transition hover:bg-primary-light"
-          >
-            {/* BELL ICON */}
-            <FiBell
-              className={`h-5 w-5 transition-all duration-200 ease-out group-hover:scale-110 group-active:scale-95 ${
-                isOpen ? "scale-110 text-primary" : ""
-              }`}
-            />
+          `}
+        >
+          {/* HEADER DROPDOWN */}
+          <div className="flex items-center justify-between gap-3 border-b border-slate-200 bg-slate-100/80 px-4 py-4">
+            <div>
+              <h3 className="text-sm font-bold text-slate-800">
+                Notifikasi
+              </h3>
 
-            {/* NOTIFICATION BADGE */}
-            {unreadCount > 0 ? (
-              <span
-                key={`unread-${unreadCount}`}
-                className="absolute -right-0.5 top-0 z-20 flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-app-card bg-red-500 px-1 text-[10px] font-extrabold leading-none text-white shadow-md"
+              <p className="mt-1 text-xs text-slate-500">
+                {unreadCount > 0
+                  ? `${unreadCount} notifikasi belum dibaca`
+                  : hasPendingReadNotification
+                    ? `${notificationList.length} notifikasi masih aktif`
+                    : "Tidak ada notifikasi aktif"}
+              </p>
+            </div>
+
+            {unreadCount > 0 && (
+              <button
+                type="button"
+                onClick={handleMarkAllAsRead}
+                className="shrink-0 text-xs font-semibold text-primary transition hover:opacity-70"
               >
-                {unreadCount > 99 ? "99+" : unreadCount}
-              </span>
-            ) : hasPendingReadNotification ? (
-              <span
-                className="absolute right-0 top-0 z-20 h-3.5 w-3.5 rounded-full border-2 border-app-card bg-yellow-400 shadow-md"
-                aria-label="Masih ada notifikasi aktif"
-              />
-            ) : null}
-          </button>
-
-          {/* NOTIFICATION DROPDOWN */}
-          <div
-            className={`
-              fixed left-4 right-4 top-[80px] z-[60]
-              w-auto max-w-[390px] overflow-hidden
-              rounded-2xl border border-slate-200
-              bg-slate-50 shadow-xl origin-top-left
-              transition-all duration-200 ease-out
-              sm:absolute sm:left-0 sm:right-auto sm:top-14
-              sm:w-[390px]
-              sm:max-w-[min(390px,calc(100vw-280px))]
-              ${
-                isOpen
-                  ? "visible translate-y-0 scale-100 opacity-100"
-                  : "invisible -translate-y-2 scale-[0.97] opacity-0 pointer-events-none"
-              }
-            `}
-          >
-
-            {/* DROPDOWN HEADER */}
-            <div className="flex items-center justify-between gap-3 border-b border-slate-200 bg-slate-100/80 px-4 py-4">
-              <div>
-                <h3 className="text-sm font-bold text-slate-800">
-                  Notifikasi
-                </h3>
-
-                <p className="mt-1 text-xs text-slate-500">
-                  {unreadCount > 0
-                    ? `${unreadCount} notifikasi belum dibaca`
-                    : hasPendingReadNotification
-                      ? `${notificationList.length} notifikasi masih aktif`
-                      : "Tidak ada notifikasi aktif"}
-                </p>
-              </div>
-
-              {/* MARK ALL AS READ */}
-              {unreadCount > 0 && (
-                <button
-                  type="button"
-                  onClick={handleMarkAllAsRead}
-                  className="shrink-0 text-xs font-semibold text-primary transition hover:opacity-70"
-                >
-                  Tandai semua dibaca
-                </button>
-              )}
-            </div>
-
-            {/* NOTIFICATION LIST */}
-            <div className="max-h-[min(390px,60vh)] overflow-y-auto">
-              {notificationList.length === 0 ? (
-                <div className="flex flex-col items-center justify-center px-6 py-12 text-center">
-                  <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-slate-200 text-slate-500">
-                    <FiInbox size={26} />
-                  </div>
-
-                  <h4 className="text-sm font-semibold text-slate-700">
-                    Belum ada notifikasi
-                  </h4>
-
-                  <p className="mt-1 max-w-[230px] text-xs leading-relaxed text-slate-500">
-                    Notifikasi stok dan kedaluwarsa bahan baku akan muncul di sini.
-                  </p>
-                </div>
-              ) : (
-                notificationList.map((notification) => {
-                  const style =
-                    notificationStyles[notification.type] ||
-                    notificationStyles.LOW_STOCK;
-
-                  const Icon = style.icon;
-                  const isRead = isNotificationRead(notification);
-
-                  return (
-                    <button
-                      key={notification.id}
-                      type="button"
-                      onClick={() =>
-                        handleNotificationClick(notification)
-                      }
-                      className={`flex w-full items-start gap-3 border-b border-slate-200 px-4 py-4 text-left transition-colors duration-200 ${
-                        !isRead
-                          ? "bg-slate-200/70 hover:bg-slate-200"
-                          : "bg-slate-50 hover:bg-slate-100"
-                      }`}
-                    >
-                      {/* NOTIFICATION ICON */}
-                      <div
-                        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${style.background} ${style.color}`}
-                      >
-                        <Icon size={19} />
-                      </div>
-
-                      {/* NOTIFICATION CONTENT */}
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-start justify-between gap-2">
-                          <p className="text-xs font-bold text-slate-800">
-                            {notification.title || style.label}
-                          </p>
-
-                          {!isRead && (
-                            <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-red-500" />
-                          )}
-                        </div>
-
-                        <p className="mt-1 break-words text-xs leading-relaxed text-slate-600">
-                          {notification.message}
-                        </p>
-
-                        <p className="mt-2 text-[10px] text-slate-400">
-                          {notification.time || ""}
-                        </p>
-                      </div>
-                    </button>
-                  );
-                })
-              )}
-            </div>
-
-            {/* DROPDOWN FOOTER */}
-            {notificationList.length > 0 && (
-              <div className="border-t border-slate-200 bg-slate-100/80 px-4 py-3">
-                <div className="flex items-center justify-center gap-2 text-xs text-slate-500">
-                  <FiCheckCircle className="text-slate-500" />
-                  <span>
-                    Notifikasi stok bahan baku Kane Dimsum
-                  </span>
-                </div>
-              </div>
+                Tandai semua dibaca
+              </button>
             )}
           </div>
+
+          {/* DAFTAR NOTIFIKASI */}
+          <div className="max-h-[min(390px,60vh)] overflow-y-auto">
+            {notificationList.length === 0 ? (
+              <div className="flex flex-col items-center justify-center px-6 py-12 text-center">
+                <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-slate-200 text-slate-500">
+                  <FiInbox size={26} />
+                </div>
+
+                <h4 className="text-sm font-semibold text-slate-700">
+                  Belum ada notifikasi
+                </h4>
+
+                <p className="mt-1 max-w-[230px] text-xs leading-relaxed text-slate-500">
+                  Notifikasi stok dan kedaluwarsa bahan baku akan muncul di
+                  sini.
+                </p>
+              </div>
+            ) : (
+              notificationList.map((notification) => {
+                const style =
+                  notificationStyles[notification.type] ||
+                  notificationStyles.LOW_STOCK;
+
+                const Icon = style.icon;
+                const isRead = isNotificationRead(notification);
+
+                return (
+                  <button
+                    key={notification.id}
+                    type="button"
+                    onClick={() =>
+                      handleNotificationClick(notification)
+                    }
+                    className={`flex w-full items-start gap-3 border-b border-slate-200 px-4 py-4 text-left transition-colors duration-200 ${
+                      !isRead
+                        ? "bg-slate-200/70 hover:bg-slate-200"
+                        : "bg-slate-50 hover:bg-slate-100"
+                    }`}
+                  >
+                    <div
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${style.background} ${style.color}`}
+                    >
+                      <Icon size={19} />
+                    </div>
+
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-start justify-between gap-2">
+                        <p className="text-xs font-bold text-slate-800">
+                          {notification.title || style.label}
+                        </p>
+
+                        {!isRead && (
+                          <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-red-500" />
+                        )}
+                      </div>
+
+                      <p className="mt-1 break-words text-xs leading-relaxed text-slate-600">
+                        {notification.message}
+                      </p>
+
+                      <p className="mt-2 text-[10px] text-slate-400">
+                        {notification.time || ""}
+                      </p>
+                    </div>
+                  </button>
+                );
+              })
+            )}
+          </div>
+
+          {/* FOOTER DROPDOWN */}
+          {notificationList.length > 0 && (
+            <div className="border-t border-slate-200 bg-slate-100/80 px-4 py-3">
+              <div className="flex items-center justify-center gap-2 text-xs text-slate-500">
+                <FiCheckCircle className="text-slate-500" />
+
+                <span>
+                  Notifikasi stok bahan baku Kane Dimsum
+                </span>
+              </div>
+            </div>
+          )}
         </div>
       </div>
 
-      {/* USER PROFILE */}
+      {/* PROFIL ADMIN */}
       <div className="flex items-center gap-2.5 md:gap-3">
         <div className="text-right">
           <h2 className="text-xs font-bold text-heading md:text-sm">
