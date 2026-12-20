@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import BrandLogo from "../../components/BrandLogo";
 import dimsumImage from "../../assets/images/dimsum.png";
@@ -40,12 +39,12 @@ function Login({ onLogin }) {
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-app-bg p-4 md:p-8">
-      <section className="grid min-h-[560px] w-full max-w-[860px] grid-cols-1 overflow-hidden rounded-xl border border-app-border bg-app-card shadow-2xl shadow-black/15 md:grid-cols-[54.7%_45.3%]">
+      <section className="grid min-h-[560px] w-full max-w-[860px] overflow-hidden rounded-xl border border-app-border bg-app-card shadow-2xl shadow-black/15 md:grid-cols-[54.7%_45.3%]">
 
-        {/* LEFT CARD - Hidden on Mobile */}
-        <div className="hidden items-center justify-center bg-primary p-5 md:flex md:p-[37px_42px]">
-          <div className="relative flex min-h-[484px] w-full flex-col overflow-hidden bg-app-bg">
-            <div className="relative z-10 mt-[135px] text-center text-primary">
+        {/* Left Section - Branding */}
+        <div className="flex items-center justify-center bg-primary p-5 md:p-[37px_42px]">
+          <div className="relative flex min-h-[380px] w-full flex-col overflow-hidden bg-app-bg md:min-h-[484px]">
+            <div className="relative z-10 mt-24 text-center text-primary md:mt-[135px]">
               <p className="text-[13px] italic">
                 "Try it <strong>once</strong>, and you'll{" "}
                 <strong>never stop.</strong>"
@@ -56,7 +55,7 @@ function Login({ onLogin }) {
               </span>
             </div>
 
-            <div className="absolute bottom-0 left-1/2 h-[400px] w-[110%] -translate-x-1/2">
+            <div className="absolute bottom-0 left-1/2 h-[360px] w-[110%] -translate-x-1/2 md:h-[400px] md:w-[110%]">
               <img
                 src={dimsumImage}
                 alt="Kane Dimsum"
@@ -70,9 +69,10 @@ function Login({ onLogin }) {
           </div>
         </div>
 
-        {/* RIGHT CARD - Login */}
-        <div className="flex items-center justify-center bg-[linear-gradient(135deg,#f0f0f2_0%,#ffffff_50%,#f5f5f6_100%)] px-7 py-9 md:items-start md:px-12">
+        {/* Right Section - Login Form */}
+        <div className="flex items-start justify-center bg-[linear-gradient(135deg,#f0f0f2_0%,#ffffff_50%,#f5f5f6_100%)] px-7 py-9 md:px-12">
           <div className="w-full max-w-[380px]">
+
             <header className="mb-[38px]">
               <h2 className="text-[15px] font-bold leading-relaxed text-primary">
                 Kane Dimsum Stok
@@ -82,13 +82,18 @@ function Login({ onLogin }) {
             </header>
 
             <div className="mb-5">
-              <h1 className="text-base font-bold text-primary">Login</h1>
+              <h1 className="text-base font-bold text-primary">
+                Login
+              </h1>
+
               <p className="text-xs text-default">
                 Please enter your credentials.
               </p>
             </div>
 
             <form onSubmit={handleLogin} className="space-y-[13px]">
+
+              {/* Username */}
               <div>
                 <label
                   htmlFor="username"
@@ -108,6 +113,7 @@ function Login({ onLogin }) {
                 />
               </div>
 
+              {/* Password */}
               <div>
                 <label
                   htmlFor="password"
@@ -137,6 +143,7 @@ function Login({ onLogin }) {
                 </div>
               </div>
 
+              {/* Error Message */}
               {error && (
                 <div
                   role="alert"
@@ -146,6 +153,7 @@ function Login({ onLogin }) {
                 </div>
               )}
 
+              {/* Login Button */}
               <button
                 type="submit"
                 disabled={loading}
@@ -153,6 +161,7 @@ function Login({ onLogin }) {
               >
                 {loading ? "Please wait..." : "Login"}
               </button>
+
             </form>
           </div>
         </div>
