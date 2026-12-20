@@ -1,3 +1,4 @@
+
 import { useCallback, useEffect, useState } from "react";
 
 import api from "../services/api";
@@ -22,58 +23,67 @@ import PrediksiPenjualan from "../pages/informasi/prediksi-penjualan/PrediksiPen
 function DashboardLayout({ user, onLogout, logoutLoading = false }) {
   const [activePage, setActivePage] = useState("Dashboard");
   const [isDeletedPage, setIsDeletedPage] = useState(false);
-  const [isMobileOpen, setIsMobileOpen] = useState(false);
-  const [showLogoutModal, setShowLogoutModal] = useState(false);
 
+  // MOBILE SIDEBAR
+  const [isMobileOpen, setIsMobileOpen] = useState(false);
+
+  // DESKTOP SIDEBAR
+  const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
+
+  const [showLogoutModal, setShowLogoutModal] = useState(false);
   const [notifications, setNotifications] = useState([]);
 
+  // LOAD NOTIFICATIONS
+  const loadNotifications = useCallback(async () => {
+    try {
+      const response = await api.get("/notifications");
 
-const loadNotifications = useCallback(async () => {
-  try {
-    const response = await api.get("/notifications");
+      setNotifications(response.data.data || []);
+    } catch (error) {
+      console.error(
+        "Gagal mengambil notifikasi:",
+        error.response?.data || error.message,
+      );
+    }
+  }, []);
 
-    setNotifications(response.data.data || []);
-  } catch (error) {
-    console.error(
-      "Gagal mengambil notifikasi:",
-      error.response?.data || error.message,
+  // NOTIFICATION EFFECT
+  useEffect(() => {
+    if (!user) {
+      setNotifications([]);
+      return;
+    }
+
+    loadNotifications();
+
+    const interval = setInterval(() => {
+      if (document.visibilityState === "visible") {
+        loadNotifications();
+      }
+    }, 10000);
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === "visible") {
+        loadNotifications();
+      }
+    };
+
+    document.addEventListener(
+      "visibilitychange",
+      handleVisibilityChange,
     );
-  }
-}, []);
 
-useEffect(() => {
-  if (!user) {
-    setNotifications([]);
-    return;
-  }
+    return () => {
+      clearInterval(interval);
 
-  // Ambil notifikasi ketika dashboard dibuka
-  loadNotifications();
+      document.removeEventListener(
+        "visibilitychange",
+        handleVisibilityChange,
+      );
+    };
+  }, [user, loadNotifications]);
 
-  // Perbarui setiap 10 detik
-  const interval = setInterval(() => {
-    if (document.visibilityState === "visible") {
-      loadNotifications();
-    }
-  }, 10000);
-
-  // Perbarui ketika pengguna kembali ke tab aplikasi
-  const handleVisibilityChange = () => {
-    if (document.visibilityState === "visible") {
-      loadNotifications();
-    }
-  };
-
-  document.addEventListener("visibilitychange", handleVisibilityChange);
-
-  return () => {
-    clearInterval(interval);
-
-    document.removeEventListener("visibilitychange", handleVisibilityChange);
-  };
-}, [user, loadNotifications]);
-
-
+  // MARK NOTIFICATION AS READ
   const handleMarkAsRead = async (notificationId) => {
     try {
       await api.patch(
@@ -82,7 +92,9 @@ useEffect(() => {
 
       setNotifications((prev) =>
         prev.map((item) =>
-          item.id === notificationId ? { ...item, read: true } : item,
+          item.id === notificationId
+            ? { ...item, read: true }
+            : item,
         ),
       );
     } catch (error) {
@@ -93,6 +105,7 @@ useEffect(() => {
     }
   };
 
+  // MARK ALL NOTIFICATIONS AS READ
   const handleMarkAllAsRead = async () => {
     try {
       await api.post("/notifications/read-all");
@@ -111,6 +124,7 @@ useEffect(() => {
     }
   };
 
+  // NAVIGATION
   const handleNavigate = (page) => {
     if (page === "Logout") {
       setShowLogoutModal(true);
@@ -122,6 +136,7 @@ useEffect(() => {
     setIsMobileOpen(false);
   };
 
+  // NOTIFICATION NAVIGATION
   const handleNotificationClick = (notification) => {
     if (!notification) return;
 
@@ -138,13 +153,18 @@ useEffect(() => {
     }
   };
 
+  // PAGE RENDER
   const renderPage = () => {
     switch (activePage) {
       case "Dashboard":
         return <Dashboard />;
 
       case "Master Data Bahan Baku":
-        return <MasterData onDeletedPageChange={setIsDeletedPage} />;
+        return (
+          <MasterData
+            onDeletedPageChange={setIsDeletedPage}
+          />
+        );
 
       case "Persediaan Bahan Baku":
         return <Persediaan />;
@@ -173,7 +193,9 @@ useEffect(() => {
       default:
         return (
           <div className="rounded-xl border border-app-border bg-app-card p-8 shadow-sm">
-            <h1 className="text-xl font-bold text-heading">{activePage}</h1>
+            <h1 className="text-xl font-bold text-heading">
+              {activePage}
+            </h1>
 
             <p className="mt-2 text-sm text-default">
               Halaman ini akan kita bangun pada tahap berikutnya.
@@ -183,7 +205,7 @@ useEffect(() => {
     }
   };
 
-
+  // LOGOUT
   const handleConfirmLogout = () => {
     setShowLogoutModal(false);
     onLogout?.();
@@ -197,15 +219,24 @@ useEffect(() => {
 
   return (
     <div className="flex min-h-screen bg-app-bg font-sans">
+
+      {/* SIDEBAR */}
       <Sidebar
         activePage={activePage}
         onNavigate={handleNavigate}
         isMobileOpen={isMobileOpen}
         onClose={() => setIsMobileOpen(false)}
         logoutLoading={logoutLoading}
+        isCollapsed={isSidebarCollapsed}
+        onToggleCollapse={() =>
+          setIsSidebarCollapsed((prev) => !prev)
+        }
       />
 
+      {/* MAIN CONTENT */}
       <div className="flex min-h-screen min-w-0 flex-1 flex-col">
+
+        {/* HEADER */}
         {!isDeletedPage && (
           <Header
             user={user}
@@ -217,11 +248,13 @@ useEffect(() => {
           />
         )}
 
+        {/* PAGE CONTENT */}
         <main className="min-w-0 flex-1 overflow-x-hidden bg-app-bg p-4 md:p-6">
           {renderPage()}
         </main>
       </div>
 
+      {/* LOGOUT MODAL */}
       {showLogoutModal && (
         <ActionModal
           isOpen={true}
