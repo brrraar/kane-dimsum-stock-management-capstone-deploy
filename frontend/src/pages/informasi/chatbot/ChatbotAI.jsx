@@ -564,7 +564,7 @@ export default function ChatbotAI() {
                   </h2>
 
                   <p className="truncate text-xs text-default">
-                    Asisten stok bahan baku, produk, pemesanan & SOP
+                    Asisten stok bahan baku
                   </p>
                 </div>
               </div>
