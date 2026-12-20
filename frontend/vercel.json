@@ -1,8 +1,9 @@
 ﻿{
-  "rewrites": [
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "routes": [
     {
-      "source": "/api/:path*",
-      "destination": "https://kane-dimsum-stock-management-capstone.onrender.com/api/:path*"
+      "src": "/api/(.*)",
+      "dest": "https://kane-dimsum-stock-management-capstone.onrender.com/api/$1"
     }
   ]
 }
