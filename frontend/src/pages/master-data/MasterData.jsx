@@ -9,6 +9,7 @@ const units = ["kg", "gram", "liter", "ml", "pcs", "pack"];
 
 const API_ORIGIN = new URL(
   import.meta.env.VITE_API_URL || "http://localhost:3000/api",
+  window.location.origin,
 ).origin;
 
 const emptyForm = {
