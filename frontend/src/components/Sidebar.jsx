@@ -13,8 +13,6 @@ import {
   FiLogOut,
   FiX,
   FiLoader,
-  FiChevronLeft,
-  FiChevronRight,
 } from "react-icons/fi";
 
 const menuGroups = [
@@ -53,7 +51,7 @@ function Sidebar({
   onClose,
   logoutLoading = false,
   isCollapsed = false,
-  onToggleCollapse,
+  onToggleSidebar,
 }) {
   const handleNavigate = (page) => {
     if (page === "Logout" && logoutLoading) return;
@@ -81,120 +79,96 @@ function Sidebar({
           flex shrink-0 flex-col
           border-r border-app-border
           bg-app-card shadow-xl
-          transition-all duration-300 ease-in-out
+          transition-[width,transform] duration-300 ease-in-out
+
           w-[280px]
+          ${isMobileOpen ? "translate-x-0" : "-translate-x-full"}
 
-          md:sticky md:top-0 md:z-30
-          md:h-screen md:translate-x-0
-          md:overflow-visible md:shadow-none
-
-          ${
-            isCollapsed
-              ? "md:w-[76px]"
-              : "md:w-[260px]"
-          }
-
-          ${
-            isMobileOpen
-              ? "translate-x-0"
-              : "-translate-x-full md:translate-x-0"
-          }
+          md:sticky md:top-0 md:h-screen
+          md:translate-x-0 md:shadow-none
+          ${isCollapsed ? "md:w-[76px]" : "md:w-[260px]"}
         `}
       >
-        {/* SIDEBAR HEADER */}
-        <div className="relative flex h-[84px] shrink-0 items-center justify-center bg-primary text-white">
+        {/* HEADER LOGO */}
+        <div
+          className="
+            relative flex h-[84px] shrink-0
+            items-center justify-center
+            bg-primary text-white
+          "
+        >
           <div className="text-center">
             <h1
-              className={`font-serif font-bold leading-none tracking-tight transition-all duration-300 ${
-                isCollapsed ? "text-2xl" : "text-3xl"
-              }`}
+              className={`
+                font-serif font-bold leading-none tracking-tight
+                transition-all duration-300
+                ${isCollapsed ? "text-2xl" : "text-3xl"}
+              `}
             >
               {isCollapsed ? "K" : "KanE"}
             </h1>
 
             {!isCollapsed && (
-              <span className="text-[11px] tracking-[2px]">
+              <span className="mt-1 block text-[11px] tracking-[2px]">
                 DIMSUM
               </span>
             )}
           </div>
 
-          {/* MOBILE CLOSE BUTTON */}
+          {/* CLOSE BUTTON MOBILE */}
           <button
             type="button"
             onClick={onClose}
             aria-label="Tutup menu"
-            className="absolute right-4 top-1/2 -translate-y-1/2 rounded-lg p-2 text-white transition hover:bg-white/15 active:scale-95 md:hidden"
+            className="
+              absolute right-3 top-1/2
+              -translate-y-1/2 rounded-lg
+              p-2 text-white transition
+              hover:bg-white/15 active:scale-95
+              md:hidden
+            "
           >
             <FiX size={22} />
           </button>
+
+          {/* DESKTOP TOGGLE - TEPAT DI SAMPING LOGO */}
+          <button
+            type="button"
+            onClick={onToggleSidebar}
+            aria-label={isCollapsed ? "Buka sidebar" : "Tutup sidebar"}
+            title={isCollapsed ? "Buka sidebar" : "Tutup sidebar"}
+            className="
+              absolute right-0 top-0 z-[60]
+              hidden h-[84px] w-[18px]
+              translate-x-full
+              items-center justify-center
+              bg-[#850000] text-white
+              transition-colors duration-200
+              hover:bg-[#700000]
+              md:flex
+            "
+            style={{
+              clipPath: isCollapsed
+                ? "polygon(0 0, 100% 50%, 0 100%)"
+                : "polygon(100% 0, 0 50%, 100% 100%)",
+            }}
+          >
+            <span className="text-base font-bold leading-none">
+              {isCollapsed ? "›" : "‹"}
+            </span>
+          </button>
         </div>
-
-        {/* DESKTOP TOGGLE HANDLE */}
-        <button
-          type="button"
-          onClick={onToggleCollapse}
-          aria-label={
-            isCollapsed ? "Buka sidebar" : "Tutup sidebar"
-          }
-          aria-expanded={!isCollapsed}
-          title={
-            isCollapsed ? "Buka sidebar" : "Tutup sidebar"
-          }
-          className={`
-            absolute
-            right-0
-            top-[110px]
-            z-[60]
-            hidden md:flex
-            h-[64px] w-[28px]
-            translate-x-1/2
-            items-center justify-center
-            bg-[#760000]
-            text-white
-            shadow-[2px_2px_7px_rgba(0,0,0,0.25)]
-            transition-all duration-300
-            hover:bg-[#620000]
-            active:scale-95
-
-            ${
-              isCollapsed
-                ? "[clip-path:polygon(0_0,100%_50%,0_100%)]"
-                : "[clip-path:polygon(100%_0,0_50%,100%_100%)]"
-            }
-          `}
-        >
-          {isCollapsed ? (
-            <FiChevronRight
-              size={16}
-              className="absolute right-[3px]"
-            />
-          ) : (
-            <FiChevronLeft
-              size={16}
-              className="absolute left-[3px]"
-            />
-          )}
-        </button>
 
         {/* NAVIGATION */}
         <nav
           className={`
             flex-1 overflow-y-auto overflow-x-hidden
-            py-6 transition-all duration-300
-
-            ${
-              isCollapsed
-                ? "px-2"
-                : "space-y-6 px-4"
-            }
+            py-6
+            ${isCollapsed ? "px-2" : "space-y-6 px-4"}
           `}
         >
           {menuGroups.map((group) => (
-            <div
-              key={group.title}
-              className={isCollapsed ? "mb-4" : ""}
-            >
+            <div key={group.title}>
               {/* GROUP TITLE */}
               {!isCollapsed && (
                 <h2 className="mb-3 px-2 text-[11px] font-bold tracking-[1.2px] text-gray-400">
@@ -202,42 +176,25 @@ function Sidebar({
                 </h2>
               )}
 
-              <div
-                className={
-                  isCollapsed
-                    ? "space-y-2"
-                    : "space-y-1.5"
-                }
-              >
+              <div className="space-y-1.5">
                 {group.items.map((item) => {
                   const Icon = item.icon;
-                  const isActive =
-                    activePage === item.label;
+                  const isActive = activePage === item.label;
 
                   return (
                     <button
                       key={item.label}
                       type="button"
-                      onClick={() =>
-                        handleNavigate(item.label)
-                      }
-                      title={
-                        isCollapsed
-                          ? item.label
-                          : undefined
-                      }
-                      aria-label={item.label}
+                      title={isCollapsed ? item.label : undefined}
+                      onClick={() => handleNavigate(item.label)}
                       className={`
                         group relative flex w-full
                         items-center rounded-xl
-                        text-sm transition-all duration-200
+                        py-3 text-left text-sm
+                        transition-all duration-200
                         active:scale-[0.98]
 
-                        ${
-                          isCollapsed
-                            ? "h-12 justify-center px-0"
-                            : "gap-3.5 px-3.5 py-3 text-left"
-                        }
+                        ${isCollapsed ? "justify-center px-2" : "gap-3.5 px-3.5"}
 
                         ${
                           isActive
@@ -246,12 +203,10 @@ function Sidebar({
                         }
                       `}
                     >
-                      {/* MENU ICON */}
                       <Icon
                         className={`
                           h-[19px] w-[19px] shrink-0
                           transition-transform duration-200
-
                           ${
                             isActive
                               ? "text-white"
@@ -260,7 +215,6 @@ function Sidebar({
                         `}
                       />
 
-                      {/* MENU LABEL */}
                       {!isCollapsed && (
                         <span className="leading-snug">
                           {item.label}
@@ -275,56 +229,36 @@ function Sidebar({
         </nav>
 
         {/* SIDEBAR FOOTER */}
-        <div
-          className={`
-            shrink-0 border-t border-app-border
-            transition-all duration-300
-            ${
-              isCollapsed
-                ? "p-2"
-                : "p-4"
-            }
-          `}
-        >
-          {/* LOGOUT BUTTON */}
+        <div className="shrink-0 border-t border-app-border p-3">
+          {/* LOGOUT */}
           <button
             type="button"
+            title={isCollapsed ? "Keluar" : undefined}
             onClick={() => handleNavigate("Logout")}
             disabled={logoutLoading}
-            title={isCollapsed ? "Keluar" : undefined}
-            aria-label="Keluar"
             className={`
               group flex w-full items-center
-              rounded-xl text-sm font-semibold
-              text-primary transition-all duration-200
+              rounded-xl py-3 text-sm
+              font-semibold text-primary
+              transition-all duration-200
               hover:bg-primary-light
-              active:scale-[0.98]
               disabled:cursor-not-allowed
               disabled:opacity-60
 
-              ${
-                isCollapsed
-                  ? "h-12 justify-center px-0"
-                  : "gap-3.5 px-3.5 py-3"
-              }
+              ${isCollapsed ? "justify-center px-2" : "gap-3.5 px-3.5"}
             `}
           >
             {logoutLoading ? (
               <FiLoader className="h-5 w-5 shrink-0 animate-spin" />
             ) : (
-              <FiLogOut className="h-5 w-5 shrink-0 transition-transform duration-200 group-hover:scale-110" />
+              <FiLogOut className="h-5 w-5 shrink-0 transition-transform group-hover:scale-110" />
             )}
 
             {!isCollapsed && (
-              <span>
-                {logoutLoading
-                  ? "Memproses..."
-                  : "Keluar"}
-              </span>
+              <span>{logoutLoading ? "Memproses..." : "Keluar"}</span>
             )}
           </button>
 
-          {/* FOOTER TEXT */}
           {!isCollapsed && (
             <p className="mt-3 text-center text-[10px] text-default">
               Kane Dimsum Management System
